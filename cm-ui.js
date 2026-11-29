@@ -147,7 +147,7 @@
   var GROUPS = {
     teacherDashboard: [
       ['Assessments', 'clipboard', ['uploadSection', 'publishedSection', 'csvHistorySection', 'liveSection', 'competitionSection', 'accessLogsSection']],
-      ['Students', 'users', ['rosterSection', 'progressSection', 'messagesSection', 'schoolSection']],
+      ['Students', 'users', ['rosterSection', 'revisionSection', 'progressSection', 'messagesSection', 'schoolSection']],
       ['Reports', 'chart', ['adminSection', 'positionsSection', 'analyticsSection', 'insightsSection', 'backupSection']]
     ],
     adminDashboard: [

@@ -624,6 +624,7 @@
                     <button title="Insights" class="dash-nav-item" data-target="insightsSection" onclick="showTeacherSection('insightsSection', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg><span>Insights</span></button>
                     <button title="Messages" class="dash-nav-item" data-target="messagesSection" onclick="showTeacherSection('messagesSection', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Messages</span></button>
                     <button title="Class Roster" class="dash-nav-item" data-target="rosterSection" onclick="showTeacherSection('rosterSection', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Class Roster</span></button>
+                    <button title="Revision (Theory)" class="dash-nav-item" data-target="revisionSection" onclick="showTeacherSection('revisionSection', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h6"/></svg><span>Revision (Theory)</span></button>
                     <button title="Analytics & Attendance" class="dash-nav-item" data-target="analyticsSection" onclick="showTeacherSection('analyticsSection', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg><span>Analytics &amp; Attendance</span></button>
                     <button title="Results" class="dash-nav-item" data-target="adminSection" onclick="showTeacherSection('adminSection', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Results</span></button>
                     <button title="CSV History" class="dash-nav-item" data-target="csvHistorySection" onclick="showTeacherSection('csvHistorySection', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg><span>CSV History</span></button>
@@ -888,6 +889,11 @@
             <p class="helper-text" style="margin-bottom:10px;">Send a message to the whole class, to selected students, or to one student. Students can reply, and you will see the replies here. Students need to have a PIN to read messages.</p>
             <div class="form-group"><label for="msgClassSelect">Class</label><select id="msgClassSelect" class="form-input" onchange="teacherMsgLoadStudents()"></select></div>
             <div id="msgListHost"></div>
+        </div>
+        <div class="dash-panel" id="revisionSection" style="margin-top:0; background:#f8fafc; padding:20px; border-radius:12px; border:1.5px solid #eef2f6;">
+            <h3 style="margin-bottom:12px;">Revision (Theory)</h3>
+            <p class="helper-text" style="margin-bottom:10px;">Upload notes, slides, PDFs and pictures for a class. Choose the whole class or only the students you pick. Students find them under Revision Section (Theory) in their menu.</p>
+            <div id="revTeacherHost"></div>
         </div>
         <div class="dash-panel" id="rosterSection" style="margin-top:0; background:#f8fafc; padding:20px; border-radius:12px; border:1.5px solid #eef2f6;">
             <h3 style="margin-bottom:12px;">Class Roster</h3>
@@ -1426,6 +1432,7 @@
             <button type="button" data-p="progress" onclick="studentAreaShow('progress')"><svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg><span>My Progress</span></button>
             <button type="button" data-p="certs" onclick="studentAreaShow('certs')"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><span>Certificates</span></button>
             <button type="button" data-p="learn" onclick="studentAreaShow('learn')"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>My Learning Space</span></button>
+            <button type="button" data-p="revision" onclick="studentAreaShow('revision')"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h6"/></svg><span>Revision Section (Theory)</span></button>
             <button type="button" data-p="study" onclick="studentAreaShow('study')"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Study &amp; Practice</span></button>
             <button type="button" data-p="competition" onclick="studentAreaShow('competition')"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Live Competition</span></button>
             <button type="button" data-p="messages" onclick="studentAreaShow('messages')"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Messages</span></button>
@@ -1444,6 +1451,7 @@
         <div id="saPanelCerts" class="sa-panel" style="display:none;"></div>
         <div id="saPanelStudy" class="sa-panel" style="display:none;"></div>
         <div id="saPanelLearn" class="sa-panel" style="display:none;"></div>
+        <div id="saPanelRevision" class="sa-panel" style="display:none;"></div>
         <div id="saPanelMessages" class="sa-panel" style="display:none;"></div>
         <div id="saPanelCompetition" class="sa-panel" style="display:none;"></div>
         <div id="saPanelProfile" class="sa-panel" style="display:none;"></div>
@@ -1701,11 +1709,12 @@
     <script src="cm-redesign.js?v=4"></script>
     <script src="cm-speech.js?v=6"></script>
     <script src="cm-profile.js?v=1"></script>
-    <script src="cm-ui.js?v=1" defer></script>
+    <script src="cm-ui.js?v=2" defer></script>
     <script src="cm-notify.js?v=1" defer></script>
     <script src="cm-watch.js?v=2" defer></script>
     <script src="cm-reliability.js?v=1" defer></script>
     <script src="cm-reports.js?v=2" defer></script>
+    <script src="cm-revision.js?v=1" defer></script>
     <script src="cm-futuristic.js?v=2" defer></script>
 </body>
 </html>
