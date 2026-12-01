@@ -58,6 +58,17 @@ section{padding:64px 0}
 .top .btn{padding:9px 16px;min-height:40px;font-size:.92rem}
 @media(max-width:720px){.top nav a:not(.btn){display:none}}
 
+
+/* section jump bar */
+.jump{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:29;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(10,28,82,.08)}
+.jump-in{display:flex;gap:8px;overflow-x:auto;padding:9px 16px;max-width:1080px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.jump-in::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;text-decoration:none;font:600 .88rem var(--body);color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
+.jump a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.jump a.reg-link{background:var(--gold);border-color:var(--gold);color:#1B1400}
+main section,#top{scroll-margin-top:118px}
+@media(min-width:900px){.jump-in{justify-content:center}}
+
 /* hero */
 .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:46px 0 56px}
 .hero svg.circuit{position:absolute;right:-40px;top:0;width:min(560px,90%);opacity:.55;pointer-events:none}
@@ -141,7 +152,9 @@ section{padding:64px 0}
 .two{display:grid;gap:22px;grid-template-columns:1fr}
 @media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
 .coach{display:flex;gap:16px;align-items:flex-start}
-.avatar{flex:0 0 72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font:800 1.4rem var(--display);color:#fff}
+.avatar{flex:0 0 112px;width:112px;height:112px;border-radius:24px;object-fit:cover;object-position:center top;border:3px solid var(--blue);background:var(--line)}
+.role{display:block;color:var(--blue);font-weight:700;font-size:.9rem;margin-top:2px}
+@media(max-width:420px){.avatar{flex-basis:88px;width:88px;height:88px;border-radius:20px}}
 
 /* info table */
 .info{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:22px}
@@ -207,6 +220,21 @@ footer a{color:#fff}
     </nav>
   </div>
 </header>
+
+<nav class="jump" id="jump" aria-label="Jump to a section">
+  <div class="jump-in">
+    <a href="#why" data-s="why">Overview</a>
+    <a href="#packages" data-s="packages">Packages</a>
+    <a href="#learn" data-s="learn">What you'll learn</a>
+    <a href="#handbook" data-s="handbook">Handbook</a>
+    <a href="#who" data-s="who">Who it's for</a>
+    <a href="#coach" data-s="coach">Your coach</a>
+    <a href="#details" data-s="details">Details</a>
+    <a href="#faq" data-s="faq">FAQ</a>
+    <a href="#signin" data-s="signin">Sign in</a>
+    <a href="#register" data-s="register" class="reg-link">Register</a>
+  </div>
+</nav>
 
 <main id="top">
 
@@ -333,7 +361,7 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section style="background:var(--card)">
+<section id="who" style="background:var(--card)">
   <div class="wrap two">
     <div>
       <h2>Who is it for?</h2>
@@ -346,17 +374,17 @@ footer a{color:#fff}
         <li>Anyone curious who has never used AI</li>
       </ul>
     </div>
-    <div>
+    <div id="coach">
       <h2>Your coach</h2>
       <div class="coach">
-        <div class="avatar" aria-hidden="true">CM</div>
-        <div><b>Clement M.O</b><p class="lead" style="font-size:.97rem">Teacher, educator and founder of CleverMent, the assessment and learning platform used by teachers and students. Clement teaches technology in plain language, with real examples from Nigerian classrooms and markets.</p></div>
+        <img class="avatar" src="coach.jpg" width="112" height="112" alt="Clement M.O, your coach" loading="lazy" decoding="async">
+        <div><b>Clement M.O</b><span class="role">Software Developer &middot; Educator &middot; Founder of CleverMent</span><p class="lead" style="font-size:.97rem;margin-top:8px">Clement is a software developer who builds real web platforms for schools, including CleverMent, the assessment and learning platform used by teachers and students. He also teaches, so he explains technology in plain language, with practical examples from Nigerian classrooms and markets. At this summit you learn from someone who actually builds and uses these tools every day.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="details">
   <div class="wrap">
     <h2>Event details</h2>
     <div class="info">
@@ -619,6 +647,31 @@ footer a{color:#fff}
     doc.text('CleverMent', 215, 176, { align: 'center' });
     doc.save('Tech-Summit-1.0-Certificate-' + nm.replace(/[^A-Za-z0-9]+/g, '-') + '.pdf');
   }
+
+  /* ---------- section jump bar: highlight where you are ---------- */
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#jump a[data-s]'));
+    if (!('IntersectionObserver' in window) || !links.length) return;
+    var bar = $('jump').querySelector('.jump-in');
+    function mark(id) {
+      links.forEach(function (a) {
+        var on = a.getAttribute('data-s') === id;
+        a.classList.toggle('on', on);
+        if (on && bar.scrollWidth > bar.clientWidth) {
+          var left = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+          bar.scrollTo({ left: left, behavior: 'smooth' });
+        }
+      });
+    }
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
+      var best = null, bestV = 0;
+      links.forEach(function (a) { var v = seen[a.getAttribute('data-s')] || 0; if (v > bestV) { bestV = v; best = a.getAttribute('data-s'); } });
+      if (best) mark(best);
+    }, { rootMargin: '-120px 0px -35% 0px', threshold: [0, .1, .25, .5, .75, 1] });
+    links.forEach(function (a) { var el = document.getElementById(a.getAttribute('data-s')); if (el) io.observe(el); });
+  })();
 
   applyPrices();
 })();
