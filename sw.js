@@ -8,7 +8,7 @@
 // an old cached copy.
 // ============================================================
 
-var CACHE_NAME = 'cleverment-v95';
+var CACHE_NAME = 'cleverment-v96';
 // Only this site's own files are listed. Outside libraries (maths, Excel, PDF...) are NOT listed here:
 // this worker never serves them, so downloading them at install only slowed the first visit.
 var urlsToCache = [
@@ -29,6 +29,7 @@ var urlsToCache = [
     '/cm-reliability.js',
     '/cm-reports.js',
     '/cm-revision.js',
+    '/cm-summit.js',
     '/cm-futuristic.js',
     '/cm-futuristic.css',
     '/competition-ui.js',
