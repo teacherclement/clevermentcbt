@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://thecleverment.com/summit.html">
 <meta property="og:image" content="https://thecleverment.com/logo.png">
 <meta name="theme-color" content="#0A1C52">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="favicon-64.png">
 <link rel="canonical" href="https://thecleverment.com/summit.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,11 +22,10 @@
 </script>
 <style>
 :root{
-  --navy:#0A1C52;--navy2:#102A7A;--blue:#1F6BFF;--cyan:#19C3E6;--accent:#1F6BFF;
+  --navy:#0A1C52;--navy2:#102A7A;--blue:#1F6BFF;--cyan:#19C3E6;--accent:#7C3AED;--accent2:#6D28D9;--accent-soft:#C4B5FD;
   --paper:#FFFFFF;--card:#FFFFFF;--ink:#14204A;--muted:#5A6788;--line:#D8E2F8;--ok:#13935F;--bad:#D64545;
   --display:'Unbounded','Arial Black',Impact,sans-serif;--body:'Figtree','Segoe UI',Roboto,Arial,sans-serif;
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;padding-top:env(safe-area-inset-top,0px)}
@@ -38,12 +38,16 @@ h2{font-size:clamp(1.45rem,4.6vw,2.2rem);margin-bottom:12px}
 section{padding:64px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 22px;font:700 1rem var(--body);cursor:pointer;text-decoration:none;min-height:48px;transition:transform .15s,box-shadow .15s}
 .btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--cyan);outline-offset:2px}
-.btn-accent{background:var(--accent);color:#FFFFFF;box-shadow:0 8px 22px rgba(31,107,255,.20)}
-.btn-accent:hover{transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(124,58,237,.30)}
+.btn-accent:hover{transform:translateY(-2px);background:var(--accent2)}
 .btn-blue{background:var(--blue);color:#fff}
 .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
 .btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn[disabled]{opacity:.6;cursor:not-allowed;transform:none}
+
+.card,.plan,.panel,details.faq{box-shadow:0 1px 2px rgba(10,28,82,.05),0 10px 26px rgba(10,28,82,.06)}
+section+section{border-top:1px solid var(--line)}
+.dark,.reg{border-top:0!important}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:30;background:rgba(10,28,82,.94);backdrop-filter:blur(8px);color:#fff;padding-top:env(safe-area-inset-top,0px)}
@@ -63,7 +67,7 @@ section{padding:64px 0}
 .jump-in::-webkit-scrollbar{display:none}
 .jump a{flex:0 0 auto;text-decoration:none;font:600 .88rem var(--body);color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
 .jump a.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.jump a.reg-link{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.jump a.reg-link{background:var(--accent);border-color:var(--accent);color:#fff}
 main section,#top{scroll-margin-top:118px}
 @media(min-width:900px){.jump-in{justify-content:center}}
 
@@ -75,7 +79,7 @@ main section,#top{scroll-margin-top:118px}
 .collab b{color:#fff}
 .hero h1{font-size:clamp(2.7rem,12.5vw,6.4rem);font-weight:800;text-transform:uppercase}
 .hero h1 span{display:block}
-.hero h1 .ver{display:inline-block;background:var(--accent);color:var(--navy);border-radius:12px;padding:0 .22em;margin-left:.15em;font-size:.5em;vertical-align:.45em}
+.hero h1 .ver{display:inline-block;background:var(--accent);color:#fff;border-radius:12px;padding:0 .22em;margin-left:.15em;font-size:.5em;vertical-align:.45em}
 .hero .tag{font-family:var(--display);font-weight:600;font-size:clamp(.95rem,3.4vw,1.35rem);margin:18px 0 8px;letter-spacing:.02em}
 .hero .tag em{font-style:normal;color:var(--cyan)}
 .hero p.sub{color:#CFE0FF;max-width:56ch;margin-bottom:24px}
@@ -94,7 +98,7 @@ main section,#top{scroll-margin-top:118px}
 /* proof strip */
 .strip{background:var(--navy2);color:#fff;padding:18px 0}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:.95rem}
-.strip b{color:var(--accent)}
+.strip b{color:var(--accent-soft)}
 
 /* outcomes */
 .grid{display:grid;gap:14px;margin-top:26px}
@@ -107,8 +111,8 @@ main section,#top{scroll-margin-top:118px}
 /* packages */
 .pk{display:grid;gap:16px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .plan{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:26px 22px;position:relative;display:flex;flex-direction:column}
-.plan.best{border-color:var(--accent);box-shadow:0 14px 36px rgba(31,107,255,.14)}
-.ribbon{position:absolute;top:-13px;left:22px;background:var(--accent);color:#FFFFFF;font:700 .78rem var(--body);padding:5px 12px;border-radius:99px}
+.plan.best{border-color:var(--accent);box-shadow:0 14px 36px rgba(124,58,237,.16)}
+.ribbon{position:absolute;top:-13px;left:22px;background:var(--accent);color:#fff;font:700 .78rem var(--body);padding:5px 12px;border-radius:99px}
 .plan h3{font-size:1.1rem;margin-bottom:4px}
 .price{font:800 2.5rem var(--display);margin:8px 0 2px;color:var(--blue)}
 .price small{font:500 .9rem var(--body);color:var(--muted)}
@@ -128,7 +132,7 @@ main section,#top{scroll-margin-top:118px}
 .mod summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:center;font-weight:700}
 .mod summary::-webkit-details-marker{display:none}
 .mod .tagp{margin-left:auto;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(25,195,230,.18);color:var(--cyan);white-space:nowrap}
-.mod .tagp.wk{background:rgba(31,107,255,.14);color:var(--accent)}
+.mod .tagp.wk{background:rgba(124,58,237,.35);color:#E4DBFF}
 .mod .num{margin:0;flex:0 0 auto}
 .mod .body{padding:0 18px 18px 68px;color:#CFE0FF;font-size:.95rem}
 .mod .body ul{margin:8px 0 0 18px}
@@ -141,7 +145,7 @@ main section,#top{scroll-margin-top:118px}
 .book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:rgba(255,255,255,.12)}
 .book b{font:800 1.9rem/1 var(--display)}
 .book small{color:#BFD4FF}
-.book .accent-line{height:4px;width:46px;background:var(--accent);border-radius:4px;margin:10px 0}
+.book .bar{height:4px;width:46px;background:var(--accent-soft);border-radius:4px;margin:10px 0}
 .checks{list-style:none;margin-top:14px}
 .checks li{padding:6px 0 6px 28px;position:relative}
 .checks li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
@@ -195,6 +199,16 @@ input.t{width:100%;border:1.5px solid var(--line);background:var(--paper);color:
 .msg{padding:12px 14px;border-radius:12px;margin-bottom:12px;font-size:.95rem}
 .msg.bad{background:rgba(214,69,69,.12);color:var(--bad)}
 .msg.good{background:rgba(19,147,95,.12);color:var(--ok)}
+
+
+/* floating WhatsApp */
+.wa{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;padding:0;height:58px;min-width:58px;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28);font:700 .95rem var(--body)}
+.wa svg{width:32px;height:32px;fill:#fff;flex:0 0 auto}
+.wa span{display:none}
+.wa::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25D366;animation:waPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes waPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+@media(min-width:900px){.wa{bottom:24px;right:24px;padding:0 20px 0 14px}.wa span{display:inline}}
+@media(prefers-reduced-motion:reduce){.wa::after{animation:none}}
 
 footer{background:#06103A;color:#AEBFEA;padding:36px 0 90px;font-size:.9rem}
 footer a{color:#fff}
@@ -345,7 +359,7 @@ footer a{color:#fff}
 
 <section id="handbook">
   <div class="wrap hb">
-    <div class="book" aria-hidden="true"><div><small>CleverMent</small><div class="accent-line"></div><b>Summit<br>Hand&shy;book</b></div><small>Tech Summit 1.0<br>Exploring the World of AI</small></div>
+    <div class="book" aria-hidden="true"><div><small>CleverMent</small><div class="bar"></div><b>Summit<br>Hand&shy;book</b></div><small>Tech Summit 1.0<br>Exploring the World of AI</small></div>
     <div>
       <h2>Your Summit Handbook is included</h2>
       <p class="lead">The moment your payment is confirmed you can download a premium PDF handbook that takes you from zero knowledge to confident practice. Keep it on your phone. Come back to it any time by signing in with your email.</p>
@@ -404,7 +418,8 @@ footer a{color:#fff}
     <details class="faq"><summary>Can I upgrade from 2 days to 2 weeks?</summary><p>Yes. Register again with the same email, choose the 2-Week Package and you will only pay the difference.</p></details>
     <details class="faq"><summary>Do I get a certificate?</summary><p>Yes. Attendees who complete the summit, as confirmed by the organisers, can download a Certificate of Participation by signing in on this page with their registration email. Spell your name carefully because it appears on the certificate.</p></details>
     <details class="faq"><summary>What do I need to bring?</summary><p>A smartphone or PC, enough data and a notebook. The venue is Victory Baptist Church, Agosi, Ifo.</p></details>
-    <details class="faq"><summary>I paid but I cannot see my confirmation.</summary><p>Wait one minute, then use "Sign in" below with your registration email. If it still does not show, send your payment receipt to the organisers on WhatsApp using the group or the contact on our flyer.</p></details>
+    <details class="faq"><summary>I paid but I cannot see my confirmation.</summary><p>Wait one minute, then use "Sign in" below with your registration email. If it still does not show, send your payment receipt to the organiser on WhatsApp: tap the green WhatsApp button on this page.</p></details>
+    <details class="faq"><summary>Where can I ask a question before I register?</summary><p>Tap the green WhatsApp button at the corner of this page and send your question. We reply as soon as we can.</p></details>
   </div>
 </section>
 
@@ -449,9 +464,14 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     <p><b style="color:#fff">CleverMent Tech Summit 1.0</b>: Exploring the World of AI. In collaboration with Victory Baptist Church, Agosi, Ifo.</p>
-    <p style="margin-top:8px"><a href="https://thecleverment.com/">thecleverment.com</a> &nbsp;|&nbsp; <a id="shareWa" href="#" target="_blank" rel="noopener">Share this summit on WhatsApp</a></p>
+    <p style="margin-top:8px"><a href="https://thecleverment.com/">thecleverment.com</a> &nbsp;|&nbsp; <a href="https://wa.me/2349069959358?text=Hello%2C%20I%20have%20an%20enquiry%20about%20Tech%20Summit%201.0." target="_blank" rel="noopener">Enquiries on WhatsApp</a> &nbsp;|&nbsp; <a id="shareWa" href="#" target="_blank" rel="noopener">Share this summit on WhatsApp</a></p>
   </div>
 </footer>
+
+<a class="wa" id="waFloat" href="https://wa.me/2349069959358?text=Hello%2C%20I%20have%20an%20enquiry%20about%20Tech%20Summit%201.0." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Chat with us</span>
+</a>
 
 <div class="sticky" id="sticky">
   <small>Tech Summit 1.0<br>from <b id="stickyPrice">₦1,000</b></small>
@@ -583,12 +603,126 @@ footer a{color:#fff}
       '<div class="actions">' +
       '<a class="btn btn-accent" id="dlBtn" href="' + API + '/api/summit/handbook?token=' + encodeURIComponent(s.token) + '">Download Summit Handbook (PDF)</a>' +
       '<a class="btn btn-ghost" href="' + WA_GROUP + '" target="_blank" rel="noopener">Join the Summit WhatsApp group</a>' +
+      '<button class="btn btn-ghost" id="rcptBtn" type="button">Download my receipt (PDF)</button>' +
       '<button class="btn btn-ghost" id="certBtn" type="button">Get my certificate</button></div></div>' +
-      '<div id="certMsg"></div>' +
+      '<div id="certMsg"></div><div id="rcpts"></div>' +
       '<p class="note">Want to upgrade or register someone else? Use the registration form below. <a href="#" id="signOut">Sign out</a></p>';
     $('certBtn').onclick = getCertificate;
+    $('rcptBtn').onclick = function () { downloadReceipt(null); };
+    receipts = null; listReceipts();
     $('signOut').onclick = function (e) { e.preventDefault(); session = null; m.classList.add('hidden'); $('signinPanel').classList.remove('hidden'); };
     document.getElementById('signin').scrollIntoView({ behavior: 'smooth' });
+  }
+
+
+  /* ---------- receipts (drawn on the phone from the confirmed payment, nothing is stored) ---------- */
+  var receipts = null;
+  function fetchReceipts() {
+    if (receipts) return Promise.resolve(receipts);
+    return fetch(API + '/api/summit/receipts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: session.token }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) { if (!res.ok) throw new Error(res.d.error || 'Could not load your receipt.'); receipts = res.d.receipts || []; return receipts; });
+  }
+  function fmtWhen(v) {
+    var d = new Date(v); if (isNaN(d.getTime())) return '';
+    return d.toLocaleString('en-GB', { timeZone: 'Africa/Lagos', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+  }
+  function listReceipts() {
+    var box = $('rcpts'); if (!box) return;
+    fetchReceipts().then(function (list) {
+      if (list.length < 2) return;
+      box.innerHTML = '<div class="panel" style="margin-bottom:12px"><b>Your receipts</b>' + list.map(function (r, i) {
+        return '<div class="inline" style="justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:.92rem">' + esc(r.no) + ' &middot; ' + esc(r.packageLabel) + ' &middot; ' + naira(r.amount) + '</span><button type="button" class="btn btn-line" data-rc="' + i + '" style="min-height:40px;padding:8px 14px">Download</button></div>';
+      }).join('') + '</div>';
+      Array.prototype.forEach.call(box.querySelectorAll('[data-rc]'), function (b) { b.onclick = function () { downloadReceipt(parseInt(b.getAttribute('data-rc'), 10), b); }; });
+    }).catch(function () {});
+  }
+  function downloadReceipt(index, btn) {
+    var b = btn || $('rcptBtn'), msg = $('certMsg'), label = b.textContent;
+    msg.innerHTML = ''; b.disabled = true; b.textContent = 'Preparing...';
+    Promise.all([fetchReceipts(), loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), loadLogo()])
+      .then(function (a) {
+        var list = a[0];
+        if (!list.length) throw new Error('No paid receipt found for this email yet.');
+        drawReceipt(list[index == null ? list.length - 1 : index], a[2]);
+      })
+      .catch(function (ex) { msg.innerHTML = '<div class="msg bad">' + esc(ex.message) + '</div>'; })
+      .then(function () { b.disabled = false; b.textContent = label; });
+  }
+  function money(n) { return 'NGN ' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function drawReceipt(r, logo) {
+    var J = window.jspdf.jsPDF, doc = new J({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    var W = 210, NAVY = [10, 28, 82], BLUE = [31, 107, 255], VIO = [124, 58, 237], INK = [20, 32, 74], MUTE = [90, 103, 136], LINE = [216, 226, 248];
+    function SP(txt, w, size, style) { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); return doc.splitTextToSize(String(txt), w); }
+    function T(txt, x, y, size, style, color, opt) { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor(color[0], color[1], color[2]); doc.text(Array.isArray(txt) ? txt : String(txt), x, y, opt || {}); }
+
+    // header band
+    doc.setFillColor(NAVY[0], NAVY[1], NAVY[2]); doc.rect(0, 0, W, 64, 'F');
+    doc.setFillColor(VIO[0], VIO[1], VIO[2]); doc.rect(0, 64, W, 2.2, 'F');
+    doc.setFillColor(255, 255, 255); doc.roundedRect(14, 14, 50, 32, 3, 3, 'F');
+    if (logo) { var lw = 40, lh = lw * logo.h / logo.w; if (lh > 24) { lh = 24; lw = lh * logo.w / logo.h; } doc.addImage(logo.data, 'PNG', 14 + (50 - lw) / 2, 14 + (32 - lh) / 2, lw, lh); }
+    T('PAYMENT RECEIPT', 196, 26, 21, 'bold', [255, 255, 255], { align: 'right' });
+    T('Receipt No: ' + r.no, 196, 34, 10.5, 'normal', [191, 212, 255], { align: 'right' });
+    T('Date: ' + fmtWhen(r.paidAt), 196, 40.5, 10.5, 'normal', [191, 212, 255], { align: 'right' });
+    doc.setFillColor(19, 147, 95); doc.roundedRect(166, 47, 30, 9, 2, 2, 'F');
+    T('PAID', 181, 53.4, 11, 'bold', [255, 255, 255], { align: 'center' });
+
+    // received from / event
+    T('RECEIVED FROM', 14, 82, 8.5, 'bold', BLUE);
+    T(String(r.name || ''), 14, 90, 15, 'bold', INK);
+    T(String(r.email || ''), 14, 96.5, 10.5, 'normal', MUTE);
+    T('EVENT', 118, 82, 8.5, 'bold', BLUE);
+    T('Tech Summit 1.0', 118, 90, 15, 'bold', INK);
+    T('Exploring the World of AI', 118, 96.5, 10.5, 'normal', MUTE);
+    T('Victory Baptist Church, Agosi, Ifo', 118, 102, 10.5, 'normal', MUTE);
+
+    // items table
+    var y = 116;
+    doc.setFillColor(NAVY[0], NAVY[1], NAVY[2]); doc.roundedRect(14, y, 182, 10, 2, 2, 'F');
+    T('DESCRIPTION', 19, y + 6.6, 9, 'bold', [255, 255, 255]);
+    T('AMOUNT', 191, y + 6.6, 9, 'bold', [255, 255, 255], { align: 'right' });
+    y += 10;
+    var when = r.package === '2weeks' ? 'Monday 14th to Thursday 24th December, 2026, 10am to 12pm daily' : 'Monday 14th and Tuesday 15th December, 2026, 10am to 12pm';
+    T('Tech Summit 1.0 registration', 19, y + 9, 11.5, 'bold', INK);
+    T(String(r.packageLabel || ''), 19, y + 15.5, 10, 'bold', VIO);
+    var wl = SP(when, 125, 9.5); T(wl, 19, y + 21, 9.5, 'normal', MUTE);
+    T(money(r.amount), 191, y + 9, 11.5, 'bold', INK, { align: 'right' });
+    y += 30;
+    doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(.4); doc.line(14, y, 196, y);
+
+    // totals
+    doc.setFillColor(244, 240, 255); doc.roundedRect(104, y + 8, 92, 26, 3, 3, 'F');
+    doc.setFillColor(VIO[0], VIO[1], VIO[2]); doc.rect(104, y + 8, 2.4, 26, 'F');
+    T('Subtotal', 112, y + 17, 10, 'normal', MUTE); T(money(r.amount), 190, y + 17, 10, 'normal', INK, { align: 'right' });
+    T('TOTAL PAID', 112, y + 28, 10.5, 'bold', INK); T(money(r.amount), 190, y + 28.5, 15, 'bold', VIO, { align: 'right' });
+
+    // payment details
+    T('PAYMENT DETAILS', 14, y + 16, 8.5, 'bold', BLUE);
+    T('Method:', 14, y + 23, 10, 'bold', INK); T(SP(r.method || '', 56, 10), 34, y + 23, 10, 'normal', MUTE);
+    T('Status:', 14, y + 33, 10, 'bold', INK); T('Successful', 34, y + 33, 10, 'normal', [19, 147, 95]);
+    T('Reference:', 14, y + 40, 10, 'bold', INK); T(String(r.ref || ''), 38, y + 40, 8.8, 'normal', MUTE);
+    y += 52;
+
+    // next steps box
+    doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(.5); doc.roundedRect(14, y, 182, 44, 3, 3, 'S');
+    T('WHAT HAPPENS NEXT', 20, y + 9, 8.5, 'bold', BLUE);
+    var steps = ['Download your Summit Handbook (PDF) at thecleverment.com/summit.html. Sign in with the email on this receipt.',
+      'Join the Summit WhatsApp group from the same page for updates and resources.',
+      'Come to Victory Baptist Church, Agosi, Ifo, from Monday 14th December, 2026 at 10:00am with a smartphone or PC and enough data.'];
+    var yy = y + 16;
+    steps.forEach(function (st, i) {
+      doc.setFillColor(VIO[0], VIO[1], VIO[2]); doc.circle(22, yy - 1.2, 2.2, 'F');
+      T(String(i + 1), 22, yy - 0.2, 7.5, 'bold', [255, 255, 255], { align: 'center' });
+      var ls = SP(st, 160, 9.5); T(ls, 28, yy, 9.5, 'normal', INK); yy += ls.length * 4.6 + 3;
+    });
+
+    // footer
+    T('This is a computer-generated receipt and is valid without a signature.', W / 2, 268, 8.5, 'normal', MUTE, { align: 'center' });
+    doc.setFillColor(NAVY[0], NAVY[1], NAVY[2]); doc.rect(0, 274, W, 23, 'F');
+    doc.setFillColor(VIO[0], VIO[1], VIO[2]); doc.rect(0, 274, W, 1.6, 'F');
+    T('CleverMent  |  thecleverment.com', 14, 287, 10, 'bold', [255, 255, 255]);
+    T('Enquiries on WhatsApp: 0906 995 9358', 196, 287, 10, 'normal', [191, 212, 255], { align: 'right' });
+    doc.save('Tech-Summit-Receipt-' + String(r.no).replace(/[^A-Za-z0-9-]/g, '') + '.pdf');
   }
 
   /* ---------- certificate (drawn on the phone, nothing is stored) ---------- */
@@ -624,7 +758,7 @@ footer a{color:#fff}
     var W = 297, H = 210;
     doc.setFillColor(10, 28, 82); doc.rect(0, 0, W, H, 'F');
     doc.setFillColor(255, 255, 255); doc.roundedRect(10, 10, W - 20, H - 20, 4, 4, 'F');
-    doc.setDrawColor(245, 184, 0); doc.setLineWidth(1.4); doc.roundedRect(15, 15, W - 30, H - 30, 3, 3, 'S');
+    doc.setDrawColor(124, 58, 237); doc.setLineWidth(1.4); doc.roundedRect(15, 15, W - 30, H - 30, 3, 3, 'S');
     doc.setDrawColor(31, 107, 255); doc.setLineWidth(.4); doc.roundedRect(18, 18, W - 36, H - 36, 2, 2, 'S');
     if (logo) { var lw = 40, lh = lw * logo.h / logo.w; doc.addImage(logo.data, 'PNG', W / 2 - lw / 2, 24, lw, lh); }
     doc.setTextColor(10, 28, 82); doc.setFont('helvetica', 'bold'); doc.setFontSize(30);
@@ -635,7 +769,7 @@ footer a{color:#fff}
     var nm = String(d.name || ''), size = 34;
     while (doc.getTextWidth(nm) > 230 && size > 16) { size -= 2; doc.setFontSize(size); }
     doc.text(nm, W / 2, 112, { align: 'center' });
-    doc.setDrawColor(245, 184, 0); doc.setLineWidth(.8); doc.line(W / 2 - 70, 117, W / 2 + 70, 117);
+    doc.setDrawColor(124, 58, 237); doc.setLineWidth(.8); doc.line(W / 2 - 70, 117, W / 2 + 70, 117);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(20, 32, 74);
     var lines = doc.splitTextToSize('for successfully participating in CleverMent TECH SUMMIT 1.0: Exploring the World of AI (' + (d.packageLabel || '') + '), held at Victory Baptist Church, Agosi, Ifo, in December 2026.', 215);
     doc.text(lines, W / 2, 130, { align: 'center' });
