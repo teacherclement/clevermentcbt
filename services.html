@@ -336,6 +336,8 @@ footer a{color:#fff}
     if (name.length < 2) { err.textContent = 'Please type your name.'; $('eName').focus(); return; }
     var text = 'Hello CleverMent, my name is ' + name + '. I need: ' + type + '.' + (msg ? '\n\n' + msg : '') + '\n\n(Sent from thecleverment.com/services.html)';
     window.open('https://wa.me/2349069959358?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    // show the thank-you page (this is also the page Google Ads counts as a lead)
+    setTimeout(function () { window.location.href = 'thank-you.html'; }, 400);
   });
 
   /* floating WhatsApp button: tap to message, drag to move */
