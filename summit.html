@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tech Summit 1.0: Exploring the World of AI | CleverMent</title>
-<meta name="description" content="Tech Summit 1.0 at Victory Baptist Church, Agosi, Ifo. Learn free AI tools, Prompt Engineering, smartphone skills, faceless YouTube content creation, monetisation and practical AI Automation. Register for the 2-Day (₦1,000) or 2-Week (₦10,000) package and receive practical PDF workbooks.">
+<meta name="description" content="Tech Summit 1.0 at Victory Baptist Church, Agosi, Ifo. Learn AI tools, smartphone skills, social media for business, cybersecurity, faceless YouTube channels with free AI tools and AI automation. Register for the 2-Day (₦1,000) or 2-Week (₦10,000) package and get the Summit Handbook.">
 <meta property="og:title" content="Tech Summit 1.0: Exploring the World of AI">
-<meta property="og:description" content="Two days or eight training days of practical free-AI, faceless YouTube, monetisation and AI automation training in Ifo.">
+<meta property="og:description" content="Two days or two weeks of practical AI, smartphone, social media, cybersecurity, content and automation training in Ifo. Register early.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecleverment.com/summit.html">
 <meta property="og:image" content="https://thecleverment.com/logo.png">
@@ -71,16 +71,6 @@ section+section{border-top:1px solid var(--line)}
 main section,#top{scroll-margin-top:118px}
 @media(min-width:900px){.jump-in{justify-content:center}}
 
-/* countdown at the top of the registration page */
-.countdown-top{background:#06133D;color:#fff;padding:12px 0;border-bottom:1px solid #27439F}
-.countdown-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.countdown-kicker{font-size:.7rem;letter-spacing:.12em;color:#BFD4FF}
-.countdown-top .board-label{margin:2px 0 0;color:#fff;font-weight:700}
-.countdown-top .tile{min-width:54px;padding:6px 7px 5px}
-.countdown-top .tile b{font-size:1.35rem}
-.countdown-top .board{gap:6px}
-@media(max-width:420px){.countdown-inner{justify-content:center;text-align:center}.countdown-top .board{width:100%;justify-content:center}}
-
 /* hero */
 .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:46px 0 56px}
 .hero svg.circuit{position:absolute;right:-40px;top:0;width:min(560px,90%);opacity:.55;pointer-events:none}
@@ -104,6 +94,12 @@ main section,#top{scroll-margin-top:118px}
 .tile b{display:block;font:800 1.8rem var(--display);color:#fff;font-variant-numeric:tabular-nums}
 .tile i{font-style:normal;font-size:.7rem;color:#9CB6F5}
 .board-label{font-size:.85rem;color:#9CB6F5;margin-bottom:8px}
+.cdbar{background:var(--navy2);color:#fff;padding:14px 0;border-bottom:1px solid #27439F}
+.cdbar-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}
+.cdbar .board-label{margin:0;font-weight:600;color:#CFE0FF;font-size:.95rem}
+.cdbar .tile{min-width:56px;padding:6px 6px 5px}
+.cdbar .tile b{font-size:1.35rem}
+
 
 /* proof strip */
 .strip{background:var(--navy2);color:#fff;padding:18px 0}
@@ -262,9 +258,9 @@ footer a{color:#fff}
 
 <main id="top">
 
-<div class="countdown-top" aria-label="Summit countdown">
-  <div class="wrap countdown-inner">
-    <div><b class="countdown-kicker">TECH SUMMIT 1.0</b><p class="board-label" id="boardLabel">Doors open in</p></div>
+<section class="cdbar" id="countdown" aria-label="Countdown to the summit">
+  <div class="wrap cdbar-in">
+    <p class="board-label" id="boardLabel">Doors open in</p>
     <div class="board" id="board" role="timer" aria-live="off">
       <div class="tile"><b id="cdD">--</b><i>days</i></div>
       <div class="tile"><b id="cdH">--</b><i>hours</i></div>
@@ -272,7 +268,7 @@ footer a{color:#fff}
       <div class="tile"><b id="cdS">--</b><i>secs</i></div>
     </div>
   </div>
-</div>
+</section>
 
 <section class="hero" style="padding-top:46px">
   <svg class="circuit" viewBox="0 0 560 360" fill="none" stroke="#2B4BB8" stroke-width="1.4" aria-hidden="true">
@@ -283,14 +279,14 @@ footer a{color:#fff}
     <p class="collab"><b>CleverMent</b> presents, in collaboration with <b>Victory Baptist Church, Agosi, Ifo</b></p>
     <h1><span>Tech</span><span>Summit <b class="ver">1.0</b></span></h1>
     <p class="tag">Exploring the world of <em>AI</em></p>
-    <p class="sub">Two days or eight practical training days built around free AI tools, Prompt Engineering, smartphone skills, faceless YouTube content creation and AI Automation. Learn how creators build audiences, how platform monetisation works and what realistic view-based revenue scenarios look like—without promises of guaranteed income.</p>
+    <p class="sub">Two days or two weeks of hands-on training that takes you from "I have heard of AI" to using it for study, work and business. Bring your smartphone. Leave with skills, a certificate path and a premium PDF handbook (2-Week attendees get two).</p>
     <div class="cta-row">
       <a class="btn btn-accent" href="#register" data-reg>Register now</a>
       <a class="btn btn-ghost" href="#packages">See packages</a>
     </div>
     <div class="facts">
       <div class="fact"><small>Starts</small><b>Monday, 14th December, 2026</b></div>
-      <div class="fact"><small>Time</small><b>10:00am to 12:00pm daily</b></div>
+      <div class="fact"><small>Time</small><b>10:00am to 12:00pm on session days</b></div>
       <div class="fact"><small>Venue</small><b>Victory Baptist Church, Agosi, Ifo</b></div>
     </div>
   </div>
@@ -298,8 +294,8 @@ footer a{color:#fff}
 
 <div class="strip">
   <div class="wrap">
-    <span><b>7</b> practical modules</span>
-    <span><b>Two separate</b> practical PDF workbooks</span>
+    <span><b>6</b> practical modules</span>
+    <span><b>Premium</b> PDF handbook included</span>
     <span><b>Physical</b> training in Ifo</span>
     <span id="regCount" class="hidden"></span>
   </div>
@@ -307,15 +303,15 @@ footer a{color:#fff}
 
 <section id="why">
   <div class="wrap">
-    <h2>Your smartphone can be more than a scrolling device. Learn to create, publish and work smarter with free AI.</h2>
+    <h2>AI is already changing work, school and business. Are you ready?</h2>
     <p class="lead">You do not need to be a "computer person". This summit starts from zero and is built for students, parents, teachers, traders, church workers, job seekers and young entrepreneurs. Everything is practical and in plain language.</p>
     <div class="grid g3">
       <div class="card"><span class="num">1</span><h3>Use AI to do more in less time</h3><p>Write, plan, study, translate and solve problems faster with free AI tools, and learn to check what AI tells you.</p></div>
       <div class="card"><span class="num">2</span><h3>Master the phone in your hand</h3><p>Control your data, storage and apps, and turn your smartphone into a classroom, an office and a shop.</p></div>
       <div class="card"><span class="num">3</span><h3>Get customers and be seen online</h3><p>Use WhatsApp Business, Facebook, Instagram, TikTok and YouTube to learn, sell and build a trusted name.</p></div>
       <div class="card"><span class="num">4</span><h3>Stay safe from scams and hackers</h3><p>Protect your money, accounts and identity from fake alerts, phishing, SIM swaps and account takeovers.</p></div>
-      <div class="card"><span class="num">5</span><h3>Create content that works</h3><p>Build faceless YouTube videos with free AI tools, learn platform monetisation requirements and understand how creator earnings are calculated.</p></div>
-      <div class="card"><span class="num">6</span><h3>Let software do the boring work</h3><p>Apply AI automation to content creation, teaching, business operations and everyday office tasks.</p></div>
+      <div class="card"><span class="num">5</span><h3>Create content that works</h3><p>Plan, shoot and edit videos and posts with just your phone, then turn your skills into income.</p></div>
+      <div class="card"><span class="num">6</span><h3>Let software do the boring work</h3><p>Build simple automations for orders, replies, reminders and records, with no coding needed.</p></div>
     </div>
   </div>
 </section>
@@ -323,7 +319,7 @@ footer a{color:#fff}
 <section id="packages" style="background:var(--card)">
   <div class="wrap">
     <h2>Choose your package</h2>
-    <p class="lead">Pick the depth that fits your time and goals. You can upgrade later and pay only the difference.</p>
+    <p class="lead">Everyone attends Monday 14th and Tuesday 15th December together. The 2-Week Package then continues for six more session days. You can upgrade later and pay only the difference.</p>
     <div class="pk">
       <article class="plan">
         <h3>2-Day Package</h3>
@@ -334,7 +330,7 @@ footer a{color:#fff}
           <li>Smartphone navigation and smart apps</li>
           <li>Social media for learning and business</li>
           <li>Cybersecurity: staying safe online</li>
-          <li>2-Day Practical Handbook (PDF) after payment</li>
+          <li>2-Day Handbook (PDF) the moment you pay</li>
           <li>Summit WhatsApp group access</li>
         </ul>
         <a class="btn btn-blue" href="#register" data-reg="2days">Register for 2 days</a>
@@ -343,15 +339,14 @@ footer a{color:#fff}
         <span class="ribbon">Best value: the full experience</span>
         <h3>2-Week Package</h3>
         <div class="price"><span data-price="2weeks">₦10,000</span></div>
-        <p class="when">8 training days: Mon 14–Thu 17 Dec and Mon 21–Thu 24 Dec, 10am–12pm</p>
+        <p class="when">8 session days, 10am to 12pm: Mon 14, Tue 15, Wed 16, Thu 17, Mon 21, Tue 22, Wed 23 and Thu 24 December</p>
         <ul>
           <li class="plus">Everything in the 2-Day Package</li>
-          <li>Faceless YouTube: niche selection, scripts, scene-by-scene AI video and publishing</li>
-          <li>Monetisation: YouTube, TikTok and Facebook eligibility, earnings and policy-safe growth</li>
-          <li>AI Automation: for creators, teachers, business owners and office tasks</li>
+          <li>Faceless YouTube Channels using only free AI tools</li>
+          <li>AI Automation for content creators, teachers, business owners and office tasks</li>
           <li>Daily guided practice, one skill at a time</li>
           <li>Certificate of Participation for confirmed attendees</li>
-          <li>Both PDFs: 2-Day Handbook + Advanced 2-Week Handbook</li>
+          <li>Both handbooks (PDF): the 2-Day and the 2-Week Handbook</li>
         </ul>
         <a class="btn btn-accent" href="#register" data-reg="2weeks">Register for 2 weeks</a>
       </article>
@@ -363,30 +358,29 @@ footer a{color:#fff}
 <section id="learn" class="dark">
   <div class="wrap">
     <h2>What you will learn</h2>
-    <p class="lead">Seven practical modules. Everyone completes the same first two days; the 2-Week Package continues with faceless content creation and AI automation.</p>
+    <p class="lead">Six modules, built from zero knowledge to confident use. Tap a module to see what is inside.</p>
     <div class="mods">
-      <details class="mod"><summary><span class="num">1</span>AI Tools for Productivity and Creativity<span class="tagp">Both packages</span></summary><div class="body">Meet the AI assistants and learn the prompting formula professionals use.<ul><li>Write, summarise, translate and plan with AI</li><li>Ready-made prompts for study, work and business</li><li>Images, design and video with AI and Canva</li><li>How to verify AI answers and use AI honestly</li></ul></div></details>
-      <details class="mod"><summary><span class="num">2</span>Prompt Engineering<span class="tagp">Both packages</span></summary><div class="body">Learn to instruct AI clearly and get useful, verifiable results.<ul><li>Role, task, context, format, constraints and quality checks</li><li>Prompts for scripts, documents, presentations and research</li><li>How to refine weak outputs and check factual claims</li></ul></div></details>
-      <details class="mod"><summary><span class="num">3</span>Smartphone Navigation and Smart Apps<span class="tagp">Both packages</span></summary><div class="body">Get far more from the phone you already own.<ul><li>Settings, storage, battery and data-saving tricks</li><li>Google account, cloud backup and document scanning</li><li>The best free apps for learning and work</li><li>Smart ways to use WhatsApp</li></ul></div></details>
-      <details class="mod"><summary><span class="num">4</span>Social Media for Learning and Business<span class="tagp">Both packages</span></summary><div class="body">Turn your daily scrolling into growth.<ul><li>Build a feed that teaches you</li><li>WhatsApp Business, Facebook, Instagram, TikTok, YouTube, LinkedIn</li><li>Google Business Profile: get found near you</li><li>Posts that sell, content calendars and simple analytics</li></ul></div></details>
-      <details class="mod"><summary><span class="num">5</span>Cybersecurity: Staying Safe Online<span class="tagp">Both packages</span></summary><div class="body">Protect your money, identity and reputation.<ul><li>Strong passwords and 2-Step Verification</li><li>Spot phishing, fake alerts, SIM swap and investment scams</li><li>Safe apps, safe Wi-Fi and safe backups</li><li>A 10-step emergency plan if something goes wrong</li></ul></div></details>
-      <details class="mod"><summary><span class="num">6</span>Content Creation<span class="tagp wk">2-Week Package</span></summary><div class="body">Faceless-first content creation using free tools and your smartphone.<ul><li>Choose a niche and repeatable formats</li><li>Write hooks, scripts and scene-by-scene storyboards with free AI</li><li>Create animation, screen-recordings, slides and AI video scenes</li><li>Edit, publish, analyse and build a monetisation-ready channel</li><li>Learn YouTube, Facebook and TikTok eligibility for Nigerian creators</li></ul></div></details>
-      <details class="mod"><summary><span class="num">7</span>AI Automation<span class="tagp wk">2-Week Package</span></summary><div class="body">Use free AI and simple no-code workflows to reduce repetitive work.<ul><li>For Content Creators: ideas, scripts, publishing and analytics workflows</li><li>For Teachers: lesson preparation, quizzes, feedback drafts and parent notices</li><li>For Business Owners: enquiries, orders, customer replies and SOPs</li><li>For Office Tasks: emails, reports, meetings, spreadsheets and filing</li></ul></div></details>
+      <details class="mod"><summary><span class="num">1</span>AI Tools and Prompt Engineering<span class="tagp">Both packages</span></summary><div class="body">Meet the AI assistants and learn the prompting formula professionals use.<ul><li>The free AI toolbox: which free AI does what</li><li>Prompt Engineering: the R-T-C-F formula and 12 power patterns</li><li>Write, summarise, translate and plan with AI</li><li>Images, design and video with AI and Canva</li><li>How to verify AI answers and use AI honestly</li></ul></div></details>
+      <details class="mod"><summary><span class="num">2</span>Smartphone Navigation and Smart Apps<span class="tagp">Both packages</span></summary><div class="body">Get far more from the phone you already own.<ul><li>Settings, storage, battery and data-saving tricks</li><li>Google account, cloud backup and document scanning</li><li>The best free apps for learning and work</li><li>Smart ways to use WhatsApp</li></ul></div></details>
+      <details class="mod"><summary><span class="num">3</span>Social Media for Learning and Business<span class="tagp">Both packages</span></summary><div class="body">Turn your daily scrolling into growth.<ul><li>Build a feed that teaches you</li><li>WhatsApp Business, Facebook, Instagram, TikTok, YouTube, LinkedIn</li><li>Google Business Profile: get found near you</li><li>Posts that sell, content calendars and simple analytics</li></ul></div></details>
+      <details class="mod"><summary><span class="num">4</span>Cybersecurity: Staying Safe Online<span class="tagp">Both packages</span></summary><div class="body">Protect your money, identity and reputation.<ul><li>Strong passwords and 2-Step Verification</li><li>Spot phishing, fake alerts, SIM swap and investment scams</li><li>Safe apps, safe Wi-Fi and safe backups</li><li>A 10-step emergency plan if something goes wrong</li></ul></div></details>
+      <details class="mod"><summary><span class="num">5</span>Faceless YouTube Channels (Free AI Tools)<span class="tagp wk">2-Week Package</span></summary><div class="body">Build a channel without showing your face and without paying for any tool.<ul><li>Choose a niche, avoid the mistakes that block monetisation, and create the channel</li><li>Write scene-by-scene scripts with free AIs</li><li>Make visuals, voices and Claude-built animations with free tools</li><li>Publish and grow, manage more than one channel, and see where Nigerians can and cannot yet earn on YouTube, TikTok and Facebook</li><li>Honest numbers: projected earnings are estimates, not promises. YouTube is raising its thresholds for new applicants from 1 February 2027.</li></ul></div></details>
+      <details class="mod"><summary><span class="num">6</span>AI Automation<span class="tagp wk">2-Week Package</span></summary><div class="body">Make AI do the repeated work for you.<ul><li>For content creators: a content factory that saves hours every week</li><li>For teachers: planning, marking support and parent messages</li><li>For business owners, small and big: customers, sales sheets and reports</li><li>For office tasks: emails, meetings, spreadsheets and presentations</li></ul></div></details>
     </div>
   </div>
 </section>
 
 <section id="handbook">
   <div class="wrap hb">
-    <div class="book" aria-hidden="true"><div><small>CleverMent</small><div class="bar"></div><b>Summit<br>Hand&shy;book</b></div><small>Tech Summit 1.0<br>Exploring the World of AI</small></div>
+    <div class="book" aria-hidden="true"><div><small>CleverMent</small><div class="bar"></div><b>Summit<br>Hand&shy;books</b></div><small>Tech Summit 1.0<br>Exploring the World of AI</small></div>
     <div>
-      <h2>Your Summit Handbook is included</h2>
-      <p class="lead">Your package unlocks the matching practical PDF workbook(s). The 2-Day Package receives the 2-Day Handbook. The 2-Week Package receives BOTH the 2-Day Handbook and the Advanced 2-Week Handbook.</p>
+      <h2>Your handbooks are included</h2>
+      <p class="lead">The moment your payment is confirmed you can download a premium PDF handbook written for complete beginners. <b>2-Day buyers</b> get the 2-Day Handbook. <b>2-Week buyers</b> get both: the 2-Day Handbook for Monday 14th and Tuesday 15th, and the 2-Week Handbook for the six days that follow. Keep them on your phone and come back by signing in with your email.</p>
       <ul class="checks">
-        <li>Separate handbooks for the 2-Day and 2-Week learning paths</li>
+        <li>Day-by-day chapters, each ending with a "Coach's instruction | Your expected action" table</li>
         <li>Step-by-step guides, copy-and-paste AI prompts and checklists</li>
-        <li>Daily chapters, Coach’s Instruction / Your Expected Action tables and hands-on tasks</li>
-        <li>Cheat sheets, troubleshooting guide, glossary and a final quiz</li>
+        <li>2-Day Handbook: AI, prompt engineering, smartphone, cybersecurity, social media, documents</li>
+        <li>2-Week Handbook: faceless YouTube with free AI tools, AI automation and a 90-day roadmap</li>
       </ul>
     </div>
   </div>
@@ -419,8 +413,8 @@ footer a{color:#fff}
   <div class="wrap">
     <h2>Event details</h2>
     <div class="info">
-      <div class="card"><b>Dates</b>2-Day: Mon 14th and Tue 15th Dec, 2026<br>2-Week: Mon–Thu 14–17 Dec and Mon–Thu 21–24 Dec, 2026</div>
-      <div class="card"><b>Time</b>10:00am to 12:00pm daily</div>
+      <div class="card"><b>Dates</b>Everyone: Mon 14th and Tue 15th Dec, 2026<br>2-Week continues: Wed 16th, Thu 17th, Mon 21st, Tue 22nd, Wed 23rd and Thu 24th Dec</div>
+      <div class="card"><b>Time</b>10:00am to 12:00pm on every session day</div>
       <div class="card"><b>Venue</b>Victory Baptist Church, Agosi, Ifo, Ogun State</div>
       <div class="card"><b>What to bring</b>Smartphone or PC, enough data, a notebook and a charged battery</div>
     </div>
@@ -431,8 +425,8 @@ footer a{color:#fff}
   <div class="wrap" style="max-width:760px">
     <h2>Questions people ask</h2>
     <details class="faq"><summary>I have never used AI. Can I still attend?</summary><p>Yes. The summit starts from zero. If you can use WhatsApp, you can learn everything taught here.</p></details>
-    <details class="faq"><summary>What is the difference between the 2-Day and 2-Week packages?</summary><p>Everyone attends the same first two days. The 2-Day Package covers AI foundations, free AI tools, Prompt Engineering, smartphone skills, social platforms and digital safety. The 2-Week Package continues for six more training days covering faceless YouTube production, scene-by-scene AI video, monetisation and practical AI Automation. Two-week participants receive both PDFs.</p></details>
-    <details class="faq"><summary>How do I get my Summit Handbook?</summary><p>After you pay, you can download the handbook(s) for your package immediately on the confirmation screen. To download it again later, scroll to "Already registered?" on this page and sign in with the email you used.</p></details>
+    <details class="faq"><summary>What is the difference between the 2-Day and 2-Week packages?</summary><p>The 2-Day Package covers AI tools, prompt engineering, smartphone skills, social media, cybersecurity and documents. The 2-Week Package includes all of that and adds six more session days on Faceless YouTube Channels with free AI tools and AI Automation, plus both handbooks.</p></details>
+    <details class="faq"><summary>How do I get my handbooks?</summary><p>After you pay, you can download them immediately on the confirmation screen (2-Day buyers get one PDF, 2-Week buyers get two). To download it again later, scroll to "Already registered?" on this page and sign in with the email you used.</p></details>
     <details class="faq"><summary>How do I pay?</summary><p>Payment is online through Flutterwave. You can use a card, bank transfer or USSD. You will see a confirmation as soon as it succeeds.</p></details>
     <details class="faq"><summary>Can I upgrade from 2 days to 2 weeks?</summary><p>Yes. Register again with the same email, choose the 2-Week Package and you will only pay the difference.</p></details>
     <details class="faq"><summary>Do I get a certificate?</summary><p>Yes. Attendees who complete the summit, as confirmed by the organisers, can download a Certificate of Participation by signing in on this page with their registration email. Spell your name carefully because it appears on the certificate.</p></details>
@@ -445,7 +439,7 @@ footer a{color:#fff}
 <section id="signin">
   <div class="wrap" style="max-width:760px">
     <h2>Already registered?</h2>
-    <p class="lead" style="margin-bottom:16px">Sign in with the email you registered with to download the PDF handbook(s) included in your package, join the WhatsApp group and get your certificate.</p>
+    <p class="lead" style="margin-bottom:16px">Sign in with the email you registered with to download your handbook(s), join the WhatsApp group and get your certificate.</p>
     <div class="panel" id="signinPanel">
       <div id="signinMsg"></div>
       <form class="inline" id="signinForm" novalidate>
@@ -460,17 +454,17 @@ footer a{color:#fff}
 <section id="register" class="reg">
   <div class="wrap">
     <h2>Secure your seat</h2>
-    <p class="lead" style="color:#C8D8FF">Registration takes one minute. Pay online and your Summit Handbook unlocks straight away.</p>
+    <p class="lead" style="color:#C8D8FF">Registration takes one minute. Pay online and your handbook unlocks straight away.</p>
     <form class="form" id="regForm" novalidate>
       <div class="opts" role="radiogroup" aria-label="Package">
-        <label class="opt"><input type="radio" name="pkg" value="2days"><b>2-Day Package</b><span data-price="2days">₦1,000</span><small>Mon 14th and Tue 15th Dec</small></label>
-        <label class="opt"><input type="radio" name="pkg" value="2weeks" checked><b>2-Week Package</b><span data-price="2weeks">₦10,000</span><small>8 training days: Mon–Thu twice (14–17 and 21–24 Dec)</small></label>
+        <label class="opt"><input type="radio" name="pkg" value="2days"><b>2-Day Package</b><span data-price="2days">₦1,000</span><small>Mon 14th and Tue 15th Dec, with the 2-Day Handbook</small></label>
+        <label class="opt"><input type="radio" name="pkg" value="2weeks" checked><b>2-Week Package</b><span data-price="2weeks">₦10,000</span><small>8 session days to Thu 24th Dec, both handbooks</small></label>
       </div>
       <label class="f" for="rName">Full name (as it should appear on your certificate)</label>
       <input class="t" id="rName" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Adebayo Grace" required>
       <label class="f" for="rEmail">Email address</label>
       <input class="t" id="rEmail" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="your@email.com" required>
-      <p class="secure">Use an email you can always open. You will use it to sign in again and download your handbook and certificate.</p>
+      <p class="secure">Use an email you can always open. You will use it to sign in again and download your handbooks and certificate.</p>
       <div class="err" id="regErr" role="alert"></div>
       <button class="btn btn-accent" type="submit" id="regBtn" style="width:100%;margin-top:6px">Continue to secure payment</button>
       <p class="secure">Payments are processed by Flutterwave. CleverMent never sees or stores your card details.</p>
@@ -618,12 +612,10 @@ footer a{color:#fff}
     var first = esc(String(s.name || '').split(' ')[0]);
     m.innerHTML =
       '<div class="ok-box"><h3>' + esc(headline || ('Welcome back, ' + first + '!')) + '</h3>' +
-      '<p>' + esc(s.name) + ' &middot; ' + esc(pkgLabel(s.package)) + '<br>Venue: Victory Baptist Church, Agosi, Ifo. Starts Monday 14th December, 2026, 10:00am.</p>' +
+      '<p>' + esc(s.name) + ' &middot; ' + esc(pkgLabel(s.package)) + '<br>Venue: Victory Baptist Church, Agosi, Ifo. Starts Monday 14th December, 2026, 10:00am.' + (s.package === '2weeks' ? '<br>Your sessions: Mon 14, Tue 15, Wed 16, Thu 17, Mon 21, Tue 22, Wed 23 and Thu 24 December.' : '<br>Your sessions: Mon 14 and Tue 15 December.') + '</p>' +
       '<div class="actions">' +
-      (s.package === '2weeks' ?
-        '<a class="btn btn-accent" id="dlBasicBtn" href="' + API + '/api/summit/handbook?book=basic&token=' + encodeURIComponent(s.token) + '">Download 2-Day Handbook (PDF)</a>' +
-        '<a class="btn btn-accent" id="dlAdvancedBtn" href="' + API + '/api/summit/handbook?book=advanced&token=' + encodeURIComponent(s.token) + '">Download Advanced 2-Week Handbook (PDF)</a>' :
-        '<a class="btn btn-accent" id="dlBtn" href="' + API + '/api/summit/handbook?book=basic&token=' + encodeURIComponent(s.token) + '">Download 2-Day Handbook (PDF)</a>') +
+      '<a class="btn btn-accent" id="dlBtn" href="' + API + '/api/summit/handbook?which=2day&token=' + encodeURIComponent(s.token) + '">Download 2-Day Handbook (PDF)</a>' +
+      (s.package === '2weeks' ? '<a class="btn btn-accent" id="dlBtn2" href="' + API + '/api/summit/handbook?which=2week&token=' + encodeURIComponent(s.token) + '">Download 2-Week Handbook (PDF)</a>' : '') +
       '<a class="btn btn-ghost" href="' + WA_GROUP + '" target="_blank" rel="noopener">Join the Summit WhatsApp group</a>' +
       '<button class="btn btn-ghost" id="rcptBtn" type="button">Download my receipt (PDF)</button>' +
       '<button class="btn btn-ghost" id="certBtn" type="button">Get my certificate</button></div></div>' +
@@ -704,7 +696,7 @@ footer a{color:#fff}
     T('DESCRIPTION', 19, y + 6.6, 9, 'bold', [255, 255, 255]);
     T('AMOUNT', 191, y + 6.6, 9, 'bold', [255, 255, 255], { align: 'right' });
     y += 10;
-    var when = r.package === '2weeks' ? '8 training days: Mon–Thu 14–17 Dec and Mon–Thu 21–24 Dec, 2026, 10am–12pm' : 'Monday 14th and Tuesday 15th December, 2026, 10am to 12pm';
+    var when = r.package === '2weeks' ? 'Monday 14th to Thursday 24th December, 2026, 10am to 12pm daily' : 'Monday 14th and Tuesday 15th December, 2026, 10am to 12pm';
     T('Tech Summit 1.0 registration', 19, y + 9, 11.5, 'bold', INK);
     T(String(r.packageLabel || ''), 19, y + 15.5, 10, 'bold', VIO);
     var wl = SP(when, 125, 9.5); T(wl, 19, y + 21, 9.5, 'normal', MUTE);
@@ -728,7 +720,7 @@ footer a{color:#fff}
     // next steps box
     doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(.5); doc.roundedRect(14, y, 182, 44, 3, 3, 'S');
     T('WHAT HAPPENS NEXT', 20, y + 9, 8.5, 'bold', BLUE);
-    var steps = ['Download the PDF handbook(s) included in your package at thecleverment.com/summit.html. Sign in with the email on this receipt.',
+    var steps = ['Download your handbook(s) (PDF) at thecleverment.com/summit.html. Sign in with the email on this receipt.',
       'Join the Summit WhatsApp group from the same page for updates and resources.',
       'Come to Victory Baptist Church, Agosi, Ifo, from Monday 14th December, 2026 at 10:00am with a smartphone or PC and enough data.'];
     var yy = y + 16;
