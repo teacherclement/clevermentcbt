@@ -138,6 +138,35 @@ footer a{color:#fff}
       });
   }
 
+
+  /* ---------- phone number: show it, or let the person add / change it ---------- */
+  function renderPhone(edit) {
+    var cell = $('phoneCell');
+    if (session.phone && !edit) {
+      cell.innerHTML = esc(session.phone) + ' &nbsp;<a href="#" id="phEdit">Change</a>';
+      $('phEdit').onclick = function (e) { e.preventDefault(); renderPhone(true); };
+      return;
+    }
+    cell.innerHTML = (session.phone ? '' : '<span style="color:var(--muted)">Not added yet. Please add it so we can reach you.</span>') +
+      '<input class="t" id="phIn" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 08012345678" value="' + esc(session.phone || '') + '" style="margin-top:8px">' +
+      '<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-blue" id="phSave" type="button" style="flex:1">Save phone number</button>' +
+      (session.phone ? '<button class="btn btn-ghost" id="phCancel" type="button">Cancel</button>' : '') + '</div><div id="phMsg" class="err"></div>';
+    if (session.phone) $('phCancel').onclick = function () { renderPhone(false); };
+    $('phSave').onclick = function () {
+      var v = $('phIn').value.trim(), digits = v.replace(/[^0-9]/g, ''), msg = $('phMsg');
+      msg.textContent = '';
+      if (digits.length < 10 || digits.length > 15) { msg.textContent = 'Please type a valid phone number.'; return; }
+      var b = $('phSave'); b.disabled = true; b.textContent = 'Saving...';
+      fetch(API + '/api/summit/phone', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: session.token, phone: v }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.d.error || 'Could not save your phone number.');
+          session.phone = res.d.phone; saveSession(session); renderPhone(false);
+        })
+        .catch(function (ex) { msg.textContent = ex.message === 'Failed to fetch' ? 'Could not reach the server. Please try again.' : ex.message; b.disabled = false; b.textContent = 'Save phone number'; });
+    };
+  }
+
   /* ---------- the page ---------- */
   function show(s, headline) {
     session = s;
@@ -154,7 +183,7 @@ footer a{color:#fff}
       '<div class="panel"><h2>Your details</h2><table class="kv">' +
       '<tr><th>Name</th><td>' + esc(s.name) + '</td></tr>' +
       '<tr><th>Email</th><td>' + esc(s.email) + '</td></tr>' +
-      '<tr><th>Phone</th><td>' + (s.phone ? esc(s.phone) : 'Not added') + '</td></tr>' +
+      '<tr><th>Phone</th><td id="phoneCell"></td></tr>' +
       '<tr><th>Package</th><td>' + esc(pkgLabel(s.package)) + ' <span class="state ok">Paid</span></td></tr></table></div>' +
 
       '<div class="panel"><h2>Your sessions</h2><table class="kv sched">' +
@@ -174,6 +203,7 @@ footer a{color:#fff}
       '<div class="actions" style="margin-top:12px"><button class="btn btn-ghost" id="certBtn" type="button"' + (s.attended ? '' : ' disabled') + '>Get my certificate</button></div><div id="certMsg"></div></div>' +
 
       '<p class="note"><a href="summit.html">Back to the summit page</a> &nbsp;|&nbsp; <a href="#" id="signOut">Sign out</a></p>';
+    renderPhone(false);
     $('certBtn').onclick = getCertificate;
     $('rcptBtn').onclick = function () { downloadReceipt(null); };
     receipts = null; listReceipts();
