@@ -235,8 +235,8 @@ footer a{color:#fff}
       <a href="#learn">What you'll learn</a>
       <a href="#packages">Packages</a>
       <a href="#faq">FAQ</a>
-      <a href="#signin">Sign in</a>
-      <a class="btn btn-accent" href="#register" data-reg>Register</a>
+      <a href="signin.html">Sign in</a>
+      <a class="btn btn-accent" href="register.html" data-reg>Register</a>
     </nav>
   </div>
 </header>
@@ -251,8 +251,8 @@ footer a{color:#fff}
     <a href="#coach" data-s="coach">Your coach</a>
     <a href="#details" data-s="details">Details</a>
     <a href="#faq" data-s="faq">FAQ</a>
-    <a href="#signin" data-s="signin">Sign in</a>
-    <a href="#register" data-s="register" class="reg-link">Register</a>
+    <a href="signin.html">Sign in</a>
+    <a href="register.html" class="reg-link">Register</a>
   </div>
 </nav>
 
@@ -281,7 +281,7 @@ footer a{color:#fff}
     <p class="tag">Exploring the world of <em>AI</em></p>
     <p class="sub">Two days or two weeks of hands-on training that takes you from "I have heard of AI" to using it for study, work and business. Bring your smartphone. Leave with skills, a certificate path and a premium PDF handbook (2-Week attendees get two).</p>
     <div class="cta-row">
-      <a class="btn btn-accent" href="#register" data-reg>Register now</a>
+      <a class="btn btn-accent" href="register.html" data-reg>Register now</a>
       <a class="btn btn-ghost" href="#packages">See packages</a>
     </div>
     <div class="facts">
@@ -333,7 +333,7 @@ footer a{color:#fff}
           <li>2-Day Handbook (PDF) the moment you pay</li>
           <li>Summit WhatsApp group access</li>
         </ul>
-        <a class="btn btn-blue" href="#register" data-reg="2days">Register for 2 days</a>
+        <a class="btn btn-blue" href="register.html?pkg=2days">Register for 2 days</a>
       </article>
       <article class="plan best">
         <span class="ribbon">Best value: the full experience</span>
@@ -348,7 +348,7 @@ footer a{color:#fff}
           <li>Certificate of Participation for confirmed attendees</li>
           <li>Both handbooks (PDF): the 2-Day and the 2-Week Handbook</li>
         </ul>
-        <a class="btn btn-accent" href="#register" data-reg="2weeks">Register for 2 weeks</a>
+        <a class="btn btn-accent" href="register.html?pkg=2weeks">Register for 2 weeks</a>
       </article>
     </div>
     <p class="note">You need a smartphone or PC and enough data. Payment is secure through Flutterwave: card, bank transfer or USSD.</p>
@@ -431,44 +431,8 @@ footer a{color:#fff}
     <details class="faq"><summary>Can I upgrade from 2 days to 2 weeks?</summary><p>Yes. Register again with the same email, choose the 2-Week Package and you will only pay the difference.</p></details>
     <details class="faq"><summary>Do I get a certificate?</summary><p>Yes. Attendees who complete the summit, as confirmed by the organisers, can download a Certificate of Participation by signing in on this page with their registration email. Spell your name carefully because it appears on the certificate.</p></details>
     <details class="faq"><summary>What do I need to bring?</summary><p>A smartphone or PC, enough data and a notebook. The venue is Victory Baptist Church, Agosi, Ifo.</p></details>
-    <details class="faq"><summary>I paid but I cannot see my confirmation.</summary><p>Wait one minute, then use "Sign in" below with your registration email. If it still does not show, send your payment receipt to the organiser on WhatsApp: tap the green WhatsApp button on this page.</p></details>
+    <details class="faq"><summary>I paid but I cannot see my confirmation.</summary><p>Wait one minute, then use "Sign in" with your registration email. If it still does not show, send your payment receipt to the organiser on WhatsApp: tap the green WhatsApp button on this page.</p></details>
     <details class="faq"><summary>Where can I ask a question before I register?</summary><p>Tap the green WhatsApp button at the corner of this page and send your question. We reply as soon as we can.</p></details>
-  </div>
-</section>
-
-<section id="signin">
-  <div class="wrap" style="max-width:760px">
-    <h2>Already registered?</h2>
-    <p class="lead" style="margin-bottom:16px">Sign in with the email you registered with to download your handbook(s), join the WhatsApp group and get your certificate.</p>
-    <div class="panel" id="signinPanel">
-      <div id="signinMsg"></div>
-      <form class="inline" id="signinForm" novalidate>
-        <input class="t" id="signinEmail" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" aria-label="Registration email" required>
-        <button class="btn btn-blue" type="submit" id="signinBtn">Sign in</button>
-      </form>
-    </div>
-    <div id="member" class="hidden" style="margin-top:16px"></div>
-  </div>
-</section>
-
-<section id="register" class="reg">
-  <div class="wrap">
-    <h2>Secure your seat</h2>
-    <p class="lead" style="color:#C8D8FF">Registration takes one minute. Pay online and your handbook unlocks straight away.</p>
-    <form class="form" id="regForm" novalidate>
-      <div class="opts" role="radiogroup" aria-label="Package">
-        <label class="opt"><input type="radio" name="pkg" value="2days"><b>2-Day Package</b><span data-price="2days">₦1,000</span><small>Mon 14th and Tue 15th Dec, with the 2-Day Handbook</small></label>
-        <label class="opt"><input type="radio" name="pkg" value="2weeks" checked><b>2-Week Package</b><span data-price="2weeks">₦10,000</span><small>8 session days to Thu 24th Dec, both handbooks</small></label>
-      </div>
-      <label class="f" for="rName">Full name (as it should appear on your certificate)</label>
-      <input class="t" id="rName" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Adebayo Grace" required>
-      <label class="f" for="rEmail">Email address</label>
-      <input class="t" id="rEmail" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="your@email.com" required>
-      <p class="secure">Use an email you can always open. You will use it to sign in again and download your handbooks and certificate.</p>
-      <div class="err" id="regErr" role="alert"></div>
-      <button class="btn btn-accent" type="submit" id="regBtn" style="width:100%;margin-top:6px">Continue to secure payment</button>
-      <p class="secure">Payments are processed by Flutterwave. CleverMent never sees or stores your card details.</p>
-    </form>
   </div>
 </section>
 
@@ -488,7 +452,7 @@ footer a{color:#fff}
 
 <div class="sticky" id="sticky">
   <small>Tech Summit 1.0<br>from <b id="stickyPrice">₦1,000</b></small>
-  <a class="btn btn-accent" href="#register" data-reg>Register</a>
+  <a class="btn btn-accent" href="register.html" data-reg>Register</a>
 </div>
 
 <script>
@@ -532,267 +496,11 @@ footer a{color:#fff}
     if (d.registered >= 10) { var c = $('regCount'); c.innerHTML = '<b>' + d.registered + '</b> people registered'; c.classList.remove('hidden'); }
   }).catch(function () {});
 
-  /* ---------- choose package from buttons ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-reg]'), function (a) {
-    a.addEventListener('click', function () {
-      var p = a.getAttribute('data-reg');
-      if (p) { var r = document.querySelector('input[name=pkg][value="' + p + '"]'); if (r) r.checked = true; }
-    });
-  });
+  /* ---------- share link ---------- */
   $('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent('Join me at Tech Summit 1.0: Exploring the World of AI. Victory Baptist Church, Agosi, Ifo. Starts Monday 14th December 2026. 2-Day and 2-Week packages. Register here: https://thecleverment.com/summit.html');
 
-  /* ---------- registration ---------- */
-  $('regForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var err = $('regErr'); err.textContent = '';
-    var name = $('rName').value.trim(), email = $('rEmail').value.trim().toLowerCase();
-    var pkg = (document.querySelector('input[name=pkg]:checked') || {}).value;
-    if (name.length < 2) { err.textContent = 'Please type your full name.'; $('rName').focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please type a valid email address.'; $('rEmail').focus(); return; }
-    var btn = $('regBtn'); btn.disabled = true; btn.textContent = 'Opening secure payment...';
-    fetch(API + '/api/summit/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, package: pkg }) })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (!res.ok) throw new Error(res.d.error || 'Something went wrong.');
-        try { localStorage.setItem('cm_summit_email', email); } catch (x) {}
-        if (res.d.alreadyPaid) { showMember({ token: res.d.token, name: res.d.name, email: email, package: res.d.package }, 'You are already registered for this package.'); return; }
-        window.location.href = res.d.link;
-      })
-      .catch(function (ex) { err.textContent = ex.message === 'Failed to fetch' ? 'Could not reach the server. It may be waking up: wait a moment and tap again.' : ex.message; })
-      .then(function () { btn.disabled = false; btn.textContent = 'Continue to secure payment'; });
-  });
-
-  /* ---------- return from Flutterwave ---------- */
-  (function handleReturn() {
-    var q = new URLSearchParams(window.location.search);
-    var status = q.get('status'), tid = q.get('transaction_id');
-    if (!status) return;
-    history.replaceState(null, '', window.location.pathname);
-    var box = $('signinMsg');
-    document.getElementById('signin').scrollIntoView();
-    if (status === 'cancelled' || !tid) {
-      box.innerHTML = '<div class="msg bad">Your payment was not completed, so no money was taken. You can try again in the registration form below.</div>';
-      return;
-    }
-    box.innerHTML = '<div class="msg good">Confirming your payment. Please wait...</div>';
-    fetch(API + '/api/summit/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: tid }) })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (!res.ok) throw new Error(res.d.error || 'We could not confirm your payment.');
-        try { localStorage.setItem('cm_summit_email', res.d.email); } catch (x) {}
-        showMember({ token: res.d.token, name: res.d.name, email: res.d.email, package: res.d.package }, 'Payment confirmed. Welcome to Tech Summit 1.0!');
-      })
-      .catch(function (ex) { box.innerHTML = '<div class="msg bad">' + esc(ex.message) + '</div>'; });
-  })();
-
-  /* ---------- sign in again ---------- */
-  try { var saved = localStorage.getItem('cm_summit_email'); if (saved) $('signinEmail').value = saved; } catch (x) {}
-  $('signinForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = $('signinEmail').value.trim().toLowerCase(), box = $('signinMsg');
-    box.innerHTML = '';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { box.innerHTML = '<div class="msg bad">Please type the email you registered with.</div>'; return; }
-    var btn = $('signinBtn'); btn.disabled = true; btn.textContent = 'Checking...';
-    fetch(API + '/api/summit/access', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (!res.ok) throw new Error(res.d.error || 'Could not sign you in.');
-        try { localStorage.setItem('cm_summit_email', email); } catch (x) {}
-        showMember({ token: res.d.token, name: res.d.name, email: email, package: res.d.package, attended: res.d.attended });
-      })
-      .catch(function (ex) { box.innerHTML = '<div class="msg bad">' + esc(ex.message === 'Failed to fetch' ? 'Could not reach the server. It may be waking up: wait a moment and try again.' : ex.message) + '</div>'; })
-      .then(function () { btn.disabled = false; btn.textContent = 'Sign in'; });
-  });
-
-  /* ---------- member area ---------- */
-  function showMember(s, headline) {
-    session = s;
-    $('signinPanel').classList.add('hidden');
-    var m = $('member'); m.classList.remove('hidden');
-    var first = esc(String(s.name || '').split(' ')[0]);
-    m.innerHTML =
-      '<div class="ok-box"><h3>' + esc(headline || ('Welcome back, ' + first + '!')) + '</h3>' +
-      '<p>' + esc(s.name) + ' &middot; ' + esc(pkgLabel(s.package)) + '<br>Venue: Victory Baptist Church, Agosi, Ifo. Starts Monday 14th December, 2026, 10:00am.' + (s.package === '2weeks' ? '<br>Your sessions: Mon 14, Tue 15, Wed 16, Thu 17, Mon 21, Tue 22, Wed 23 and Thu 24 December.' : '<br>Your sessions: Mon 14 and Tue 15 December.') + '</p>' +
-      '<div class="actions">' +
-      '<a class="btn btn-accent" id="dlBtn" href="' + API + '/api/summit/handbook?which=2day&token=' + encodeURIComponent(s.token) + '">Download 2-Day Handbook (PDF)</a>' +
-      (s.package === '2weeks' ? '<a class="btn btn-accent" id="dlBtn2" href="' + API + '/api/summit/handbook?which=2week&token=' + encodeURIComponent(s.token) + '">Download 2-Week Handbook (PDF)</a>' : '') +
-      '<a class="btn btn-ghost" href="' + WA_GROUP + '" target="_blank" rel="noopener">Join the Summit WhatsApp group</a>' +
-      '<button class="btn btn-ghost" id="rcptBtn" type="button">Download my receipt (PDF)</button>' +
-      '<button class="btn btn-ghost" id="certBtn" type="button">Get my certificate</button></div></div>' +
-      '<div id="certMsg"></div><div id="rcpts"></div>' +
-      '<p class="note">Want to upgrade or register someone else? Use the registration form below. <a href="#" id="signOut">Sign out</a></p>';
-    $('certBtn').onclick = getCertificate;
-    $('rcptBtn').onclick = function () { downloadReceipt(null); };
-    receipts = null; listReceipts();
-    $('signOut').onclick = function (e) { e.preventDefault(); session = null; m.classList.add('hidden'); $('signinPanel').classList.remove('hidden'); };
-    document.getElementById('signin').scrollIntoView({ behavior: 'smooth' });
-  }
-
-
-  /* ---------- receipts (drawn on the phone from the confirmed payment, nothing is stored) ---------- */
-  var receipts = null;
-  function fetchReceipts() {
-    if (receipts) return Promise.resolve(receipts);
-    return fetch(API + '/api/summit/receipts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: session.token }) })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) { if (!res.ok) throw new Error(res.d.error || 'Could not load your receipt.'); receipts = res.d.receipts || []; return receipts; });
-  }
-  function fmtWhen(v) {
-    var d = new Date(v); if (isNaN(d.getTime())) return '';
-    return d.toLocaleString('en-GB', { timeZone: 'Africa/Lagos', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
-  }
-  function listReceipts() {
-    var box = $('rcpts'); if (!box) return;
-    fetchReceipts().then(function (list) {
-      if (list.length < 2) return;
-      box.innerHTML = '<div class="panel" style="margin-bottom:12px"><b>Your receipts</b>' + list.map(function (r, i) {
-        return '<div class="inline" style="justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:.92rem">' + esc(r.no) + ' &middot; ' + esc(r.packageLabel) + ' &middot; ' + naira(r.amount) + '</span><button type="button" class="btn btn-line" data-rc="' + i + '" style="min-height:40px;padding:8px 14px">Download</button></div>';
-      }).join('') + '</div>';
-      Array.prototype.forEach.call(box.querySelectorAll('[data-rc]'), function (b) { b.onclick = function () { downloadReceipt(parseInt(b.getAttribute('data-rc'), 10), b); }; });
-    }).catch(function () {});
-  }
-  function downloadReceipt(index, btn) {
-    var b = btn || $('rcptBtn'), msg = $('certMsg'), label = b.textContent;
-    msg.innerHTML = ''; b.disabled = true; b.textContent = 'Preparing...';
-    Promise.all([fetchReceipts(), loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), loadLogo()])
-      .then(function (a) {
-        var list = a[0];
-        if (!list.length) throw new Error('No paid receipt found for this email yet.');
-        drawReceipt(list[index == null ? list.length - 1 : index], a[2]);
-      })
-      .catch(function (ex) { msg.innerHTML = '<div class="msg bad">' + esc(ex.message) + '</div>'; })
-      .then(function () { b.disabled = false; b.textContent = label; });
-  }
-  function money(n) { return 'NGN ' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function drawReceipt(r, logo) {
-    var J = window.jspdf.jsPDF, doc = new J({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-    var W = 210, NAVY = [10, 28, 82], BLUE = [31, 107, 255], VIO = [124, 58, 237], INK = [20, 32, 74], MUTE = [90, 103, 136], LINE = [216, 226, 248];
-    function SP(txt, w, size, style) { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); return doc.splitTextToSize(String(txt), w); }
-    function T(txt, x, y, size, style, color, opt) { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor(color[0], color[1], color[2]); doc.text(Array.isArray(txt) ? txt : String(txt), x, y, opt || {}); }
-
-    // header band
-    doc.setFillColor(NAVY[0], NAVY[1], NAVY[2]); doc.rect(0, 0, W, 64, 'F');
-    doc.setFillColor(VIO[0], VIO[1], VIO[2]); doc.rect(0, 64, W, 2.2, 'F');
-    doc.setFillColor(255, 255, 255); doc.roundedRect(14, 14, 50, 32, 3, 3, 'F');
-    if (logo) { var lw = 40, lh = lw * logo.h / logo.w; if (lh > 24) { lh = 24; lw = lh * logo.w / logo.h; } doc.addImage(logo.data, 'PNG', 14 + (50 - lw) / 2, 14 + (32 - lh) / 2, lw, lh); }
-    T('PAYMENT RECEIPT', 196, 26, 21, 'bold', [255, 255, 255], { align: 'right' });
-    T('Receipt No: ' + r.no, 196, 34, 10.5, 'normal', [191, 212, 255], { align: 'right' });
-    T('Date: ' + fmtWhen(r.paidAt), 196, 40.5, 10.5, 'normal', [191, 212, 255], { align: 'right' });
-    doc.setFillColor(19, 147, 95); doc.roundedRect(166, 47, 30, 9, 2, 2, 'F');
-    T('PAID', 181, 53.4, 11, 'bold', [255, 255, 255], { align: 'center' });
-
-    // received from / event
-    T('RECEIVED FROM', 14, 82, 8.5, 'bold', BLUE);
-    T(String(r.name || ''), 14, 90, 15, 'bold', INK);
-    T(String(r.email || ''), 14, 96.5, 10.5, 'normal', MUTE);
-    T('EVENT', 118, 82, 8.5, 'bold', BLUE);
-    T('Tech Summit 1.0', 118, 90, 15, 'bold', INK);
-    T('Exploring the World of AI', 118, 96.5, 10.5, 'normal', MUTE);
-    T('Victory Baptist Church, Agosi, Ifo', 118, 102, 10.5, 'normal', MUTE);
-
-    // items table
-    var y = 116;
-    doc.setFillColor(NAVY[0], NAVY[1], NAVY[2]); doc.roundedRect(14, y, 182, 10, 2, 2, 'F');
-    T('DESCRIPTION', 19, y + 6.6, 9, 'bold', [255, 255, 255]);
-    T('AMOUNT', 191, y + 6.6, 9, 'bold', [255, 255, 255], { align: 'right' });
-    y += 10;
-    var when = r.package === '2weeks' ? 'Monday 14th to Thursday 24th December, 2026, 10am to 12pm daily' : 'Monday 14th and Tuesday 15th December, 2026, 10am to 12pm';
-    T('Tech Summit 1.0 registration', 19, y + 9, 11.5, 'bold', INK);
-    T(String(r.packageLabel || ''), 19, y + 15.5, 10, 'bold', VIO);
-    var wl = SP(when, 125, 9.5); T(wl, 19, y + 21, 9.5, 'normal', MUTE);
-    T(money(r.amount), 191, y + 9, 11.5, 'bold', INK, { align: 'right' });
-    y += 30;
-    doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(.4); doc.line(14, y, 196, y);
-
-    // totals
-    doc.setFillColor(244, 240, 255); doc.roundedRect(104, y + 8, 92, 26, 3, 3, 'F');
-    doc.setFillColor(VIO[0], VIO[1], VIO[2]); doc.rect(104, y + 8, 2.4, 26, 'F');
-    T('Subtotal', 112, y + 17, 10, 'normal', MUTE); T(money(r.amount), 190, y + 17, 10, 'normal', INK, { align: 'right' });
-    T('TOTAL PAID', 112, y + 28, 10.5, 'bold', INK); T(money(r.amount), 190, y + 28.5, 15, 'bold', VIO, { align: 'right' });
-
-    // payment details
-    T('PAYMENT DETAILS', 14, y + 16, 8.5, 'bold', BLUE);
-    T('Method:', 14, y + 23, 10, 'bold', INK); T(SP(r.method || '', 56, 10), 34, y + 23, 10, 'normal', MUTE);
-    T('Status:', 14, y + 33, 10, 'bold', INK); T('Successful', 34, y + 33, 10, 'normal', [19, 147, 95]);
-    T('Reference:', 14, y + 40, 10, 'bold', INK); T(String(r.ref || ''), 38, y + 40, 8.8, 'normal', MUTE);
-    y += 52;
-
-    // next steps box
-    doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(.5); doc.roundedRect(14, y, 182, 44, 3, 3, 'S');
-    T('WHAT HAPPENS NEXT', 20, y + 9, 8.5, 'bold', BLUE);
-    var steps = ['Download your handbook(s) (PDF) at thecleverment.com/summit.html. Sign in with the email on this receipt.',
-      'Join the Summit WhatsApp group from the same page for updates and resources.',
-      'Come to Victory Baptist Church, Agosi, Ifo, from Monday 14th December, 2026 at 10:00am with a smartphone or PC and enough data.'];
-    var yy = y + 16;
-    steps.forEach(function (st, i) {
-      doc.setFillColor(VIO[0], VIO[1], VIO[2]); doc.circle(22, yy - 1.2, 2.2, 'F');
-      T(String(i + 1), 22, yy - 0.2, 7.5, 'bold', [255, 255, 255], { align: 'center' });
-      var ls = SP(st, 160, 9.5); T(ls, 28, yy, 9.5, 'normal', INK); yy += ls.length * 4.6 + 3;
-    });
-
-    // footer
-    T('This is a computer-generated receipt and is valid without a signature.', W / 2, 268, 8.5, 'normal', MUTE, { align: 'center' });
-    doc.setFillColor(NAVY[0], NAVY[1], NAVY[2]); doc.rect(0, 274, W, 23, 'F');
-    doc.setFillColor(VIO[0], VIO[1], VIO[2]); doc.rect(0, 274, W, 1.6, 'F');
-    T('CleverMent  |  thecleverment.com', 14, 287, 10, 'bold', [255, 255, 255]);
-    T('Enquiries on WhatsApp: 0906 995 9358', 196, 287, 10, 'normal', [191, 212, 255], { align: 'right' });
-    doc.save('Tech-Summit-Receipt-' + String(r.no).replace(/[^A-Za-z0-9-]/g, '') + '.pdf');
-  }
-
-  /* ---------- certificate (drawn on the phone, nothing is stored) ---------- */
-  function loadScript(src) {
-    return new Promise(function (ok, bad) {
-      if (window.jspdf) return ok();
-      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('Could not load the certificate maker. Check your connection and try again.')); };
-      document.head.appendChild(s);
-    });
-  }
-  function loadLogo() {
-    return new Promise(function (ok) {
-      var img = new Image(); img.onload = function () {
-        try { var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); ok({ data: c.toDataURL('image/png'), w: img.naturalWidth, h: img.naturalHeight }); } catch (e) { ok(null); }
-      };
-      img.onerror = function () { ok(null); }; img.src = 'logo.png';
-    });
-  }
-  function getCertificate() {
-    var msg = $('certMsg'), btn = $('certBtn');
-    msg.innerHTML = ''; btn.disabled = true; btn.textContent = 'Preparing...';
-    fetch(API + '/api/summit/certificate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: session.token }) })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (!res.ok) throw new Error(res.d.error || 'Certificate not available.');
-        return Promise.all([loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), loadLogo()]).then(function (a) { drawCertificate(res.d, a[1]); });
-      })
-      .catch(function (ex) { msg.innerHTML = '<div class="msg bad">' + esc(ex.message) + '</div>'; })
-      .then(function () { btn.disabled = false; btn.textContent = 'Get my certificate'; });
-  }
-  function drawCertificate(d, logo) {
-    var J = window.jspdf.jsPDF, doc = new J({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-    var W = 297, H = 210;
-    doc.setFillColor(10, 28, 82); doc.rect(0, 0, W, H, 'F');
-    doc.setFillColor(255, 255, 255); doc.roundedRect(10, 10, W - 20, H - 20, 4, 4, 'F');
-    doc.setDrawColor(124, 58, 237); doc.setLineWidth(1.4); doc.roundedRect(15, 15, W - 30, H - 30, 3, 3, 'S');
-    doc.setDrawColor(31, 107, 255); doc.setLineWidth(.4); doc.roundedRect(18, 18, W - 36, H - 36, 2, 2, 'S');
-    if (logo) { var lw = 40, lh = lw * logo.h / logo.w; doc.addImage(logo.data, 'PNG', W / 2 - lw / 2, 24, lw, lh); }
-    doc.setTextColor(10, 28, 82); doc.setFont('helvetica', 'bold'); doc.setFontSize(30);
-    doc.text('CERTIFICATE OF PARTICIPATION', W / 2, 74, { align: 'center' });
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(90, 103, 136);
-    doc.text('This is proudly presented to', W / 2, 90, { align: 'center' });
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(34); doc.setTextColor(31, 107, 255);
-    var nm = String(d.name || ''), size = 34;
-    while (doc.getTextWidth(nm) > 230 && size > 16) { size -= 2; doc.setFontSize(size); }
-    doc.text(nm, W / 2, 112, { align: 'center' });
-    doc.setDrawColor(124, 58, 237); doc.setLineWidth(.8); doc.line(W / 2 - 70, 117, W / 2 + 70, 117);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(20, 32, 74);
-    var lines = doc.splitTextToSize('for successfully participating in CleverMent TECH SUMMIT 1.0: Exploring the World of AI (' + (d.packageLabel || '') + '), held at Victory Baptist Church, Agosi, Ifo, in December 2026.', 215);
-    doc.text(lines, W / 2, 130, { align: 'center' });
-    doc.setDrawColor(20, 32, 74); doc.setLineWidth(.3); doc.line(52, 170, 112, 170); doc.line(185, 170, 245, 170);
-    doc.setFontSize(11); doc.setTextColor(90, 103, 136);
-    doc.text('Coach: Clement M.O', 82, 176, { align: 'center' });
-    doc.text('CleverMent', 215, 176, { align: 'center' });
-    doc.save('Tech-Summit-1.0-Certificate-' + nm.replace(/[^A-Za-z0-9]+/g, '-') + '.pdf');
-  }
+  /* ---------- a payment that returns to this page goes to the member page ---------- */
+  if (/[?&]status=/.test(window.location.search)) { window.location.replace('member.html' + window.location.search); }
 
   /* ---------- section jump bar: highlight where you are ---------- */
   (function () {
