@@ -105,6 +105,8 @@ footer a{color:#fff}
 
   /* ---------- how we got here: back from payment, or already signed in ---------- */
   var q = new URLSearchParams(location.search), status = q.get('status'), tid = q.get('transaction_id');
+  var hm = /^#as=(.+)$/.exec(location.hash);   /* organiser opened this person's page from the admin dashboard */
+  if (hm) { history.replaceState(null, '', 'member.html'); saveSession({ token: decodeURIComponent(hm[1]), admin: true }); }
   if (status) {
     history.replaceState(null, '', 'member.html');
     if (status === 'cancelled' || !tid) {
@@ -123,8 +125,24 @@ footer a{color:#fff}
   } else {
     var saved = null;
     try { saved = JSON.parse(sessionStorage.getItem('cm_summit_session') || 'null'); } catch (x) {}
-    if (!saved || !saved.email) { toSignin(false); }
+    if (saved && saved.admin && saved.token) {
+      loadAdmin(saved.token).catch(function (ex) {
+        $('state').innerHTML = '<div class="msg bad">' + esc(ex.message) + ' Please open this person\'s page again from the admin dashboard.</div>';
+      });
+    }
+    else if (!saved || !saved.email) { toSignin(false); }
     else refresh(saved.email, null).catch(function () { toSignin(true); });
+  }
+
+  /* organiser view: details come from the admin token, nothing is signed in as the attendee */
+  function loadAdmin(token) {
+    return fetch(API + '/api/summit/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.d.error || 'Could not open this page.');
+        var s = { token: token, name: res.d.name, email: res.d.email, phone: res.d.phone, package: res.d.package, attended: res.d.attended, admin: true };
+        saveSession(s); show(s, 'Admin view: ' + s.name);
+      });
   }
 
   /* get fresh details (and a fresh 3-hour access token) from the server */
@@ -177,8 +195,9 @@ footer a{color:#fff}
     var first = esc(String(s.name || '').split(' ')[0]);
     var hb = API + '/api/summit/handbook?token=' + encodeURIComponent(s.token) + '&which=';
     m.innerHTML =
+      (s.admin ? '<div class="msg" style="background:#F1E9FF;color:#4A2FC0;border:1.5px solid #C9B8FF"><b>Admin view.</b> You are helping ' + esc(s.name) + '. You can add their phone number and download their handbooks and receipt exactly as they would. <a href="#" id="exitAdmin">Exit admin view</a></div>' : '') +
       '<div class="ok-box"><h1>' + esc(headline || ('Welcome back, ' + first + '!')) + '</h1>' +
-      '<p>Your registration for Tech Summit 1.0 is confirmed.</p><span class="tag">' + esc(pkgLabel(s.package)) + '</span></div>' +
+      '<p>' + (s.admin ? 'This registration for Tech Summit 1.0 is confirmed.' : 'Your registration for Tech Summit 1.0 is confirmed.') + '</p><span class="tag">' + esc(pkgLabel(s.package)) + '</span></div>' +
 
       '<div class="panel"><h2>Your details</h2><table class="kv">' +
       '<tr><th>Name</th><td>' + esc(s.name) + '</td></tr>' +
@@ -202,12 +221,13 @@ footer a{color:#fff}
       '<p class="note">' + (s.attended ? 'Your attendance is confirmed. You can download your certificate now.' : 'Certificates are released after the summit to attendees confirmed by the organisers.') + '</p>' +
       '<div class="actions" style="margin-top:12px"><button class="btn btn-ghost" id="certBtn" type="button"' + (s.attended ? '' : ' disabled') + '>Get my certificate</button></div><div id="certMsg"></div></div>' +
 
-      '<p class="note"><a href="summit.html">Back to the summit page</a> &nbsp;|&nbsp; <a href="#" id="signOut">Sign out</a></p>';
+      (s.admin ? '<p class="note"><a href="#" id="signOut">Exit admin view</a></p>' : '<p class="note"><a href="summit.html">Back to the summit page</a> &nbsp;|&nbsp; <a href="#" id="signOut">Sign out</a></p>');
+    if (s.admin && $('exitAdmin')) $('exitAdmin').onclick = function (e) { e.preventDefault(); $('signOut').click(); };
     renderPhone(false);
     $('certBtn').onclick = getCertificate;
     $('rcptBtn').onclick = function () { downloadReceipt(null); };
     receipts = null; listReceipts();
-    $('signOut').onclick = function (e) { e.preventDefault(); try { sessionStorage.removeItem('cm_summit_session'); } catch (x) {} location.href = 'summit.html'; };
+    $('signOut').onclick = function (e) { e.preventDefault(); try { sessionStorage.removeItem('cm_summit_session'); } catch (x) {} if (s.admin) { window.close(); setTimeout(function () { location.href = '/'; }, 300); } else location.href = 'summit.html'; };
     window.scrollTo(0, 0);
   }
 
