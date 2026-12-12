@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>My Summit Page | CleverMent Tech Summit 1.0</title>
 <meta name="theme-color" content="#0A1C52">
 <meta name="color-scheme" content="light">
@@ -106,23 +107,23 @@ footer a{color:#fff}
   function toSignin(msg) { location.replace('signin.html' + (msg ? '?expired=1' : '')); }
 
   /* ---------- how we got here: back from payment, or already signed in ---------- */
-  var q = new URLSearchParams(location.search), status = q.get('status'), tid = q.get('transaction_id');
+  var q = new URLSearchParams(location.search), status = q.get('status'), tid = q.get('transaction_id'), txr = q.get('tx_ref');
   var hm = /^#as=(.+)$/.exec(location.hash);   /* organiser opened this person's page from the admin dashboard */
   if (hm) { history.replaceState(null, '', 'member.html'); saveSession({ token: decodeURIComponent(hm[1]), admin: true }); }
   if (status) {
     history.replaceState(null, '', 'member.html');
-    if (status === 'cancelled' || !tid) {
+    if (status === 'cancelled' || !tid || !txr) {
       $('state').innerHTML = '<div class="msg bad">Your payment was not completed, so no money was taken.</div><a class="btn btn-accent" href="register.html">Try again</a>';
     } else {
       $('state').innerHTML = '<div class="msg good">Confirming your payment. Please wait...</div>';
-      fetch(API + '/api/summit/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: tid }) })
+      fetch(API + '/api/summit/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: tid, txRef: txr }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error(res.d.error || 'We could not confirm your payment.');
           try { localStorage.setItem('cm_summit_email', res.d.email); } catch (x) {}
-          return refresh(res.d.email, 'Payment confirmed. Welcome to Tech Summit 1.0!');
+          return loadToken(res.d.token, 'Payment confirmed. Welcome to Tech Summit 1.0!');
         })
-        .catch(function (ex) { $('state').innerHTML = '<div class="msg bad">' + esc(ex.message) + '</div><a class="btn btn-blue" href="signin.html">Sign in with my email</a>'; });
+        .catch(function (ex) { $('state').innerHTML = '<div class="msg bad">' + esc(ex.message) + '</div><a class="btn btn-blue" href="signin.html">Sign in with my email and phone</a>'; });
     }
   } else {
     var saved = null;
@@ -132,8 +133,8 @@ footer a{color:#fff}
         $('state').innerHTML = '<div class="msg bad">' + esc(ex.message) + ' Please open this person\'s page again from the admin dashboard.</div>';
       });
     }
-    else if (!saved || !saved.email) { toSignin(false); }
-    else refresh(saved.email, null).catch(function () { toSignin(true); });
+    else if (!saved || !saved.token) { toSignin(false); }
+    else loadToken(saved.token, null).catch(function () { toSignin(true); });
   }
 
   /* organiser view: details come from the admin token, nothing is signed in as the attendee */
@@ -147,17 +148,46 @@ footer a{color:#fff}
       });
   }
 
-  /* get fresh details (and a fresh 3-hour access token) from the server */
-  function refresh(email, headline) {
-    return fetch(API + '/api/summit/access', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+  /* details for whoever the token belongs to, plus a fresh 3-hour token */
+  function loadToken(token, headline) {
+    return fetch(API + '/api/summit/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.error || 'Could not open your page.');
-        var s = { token: res.d.token, name: res.d.name, email: email, phone: res.d.phone, package: res.d.package, attended: res.d.attended };
+        try { localStorage.setItem('cm_summit_email', res.d.email); } catch (x) {}
+        var s = { token: res.d.token || token, name: res.d.name, email: res.d.email, phone: res.d.phone, package: res.d.package, attended: res.d.attended };
         saveSession(s); show(s, headline);
       });
   }
 
+  /* ---------- email: show it, or let the person change it ---------- */
+  function renderEmail(edit) {
+    var cell = $('emailCell');
+    if (!edit) {
+      cell.innerHTML = esc(session.email) + ' &nbsp;<a href="#" id="emEdit">Change</a>';
+      $('emEdit').onclick = function (e) { e.preventDefault(); renderEmail(true); };
+      return;
+    }
+    cell.innerHTML = '<input class="t" id="emIn" type="email" inputmode="email" autocomplete="email" maxlength="160" value="' + esc(session.email) + '">' +
+      '<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-blue" id="emSave" type="button" style="flex:1">Save email</button><button class="btn btn-ghost" id="emCancel" type="button">Cancel</button></div>' +
+      '<div class="note" style="margin-top:6px">From now on you sign in with this email and your phone number.</div><div id="emMsg" class="err"></div>';
+    $('emCancel').onclick = function () { renderEmail(false); };
+    $('emSave').onclick = function () {
+      var v = $('emIn').value.trim().toLowerCase(), msg = $('emMsg');
+      msg.textContent = '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { msg.textContent = 'Please type a valid email address.'; return; }
+      var b = $('emSave'); b.disabled = true; b.textContent = 'Saving...';
+      fetch(API + '/api/summit/email', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: session.token, email: v }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.d.error || 'Could not save your email.');
+          try { localStorage.setItem('cm_summit_email', res.d.email); } catch (x) {}
+          session.email = res.d.email; session.token = res.d.token; saveSession(session);
+          show(session, 'Email updated. Use it to sign in next time.');
+        })
+        .catch(function (ex) { msg.textContent = ex.message === 'Failed to fetch' ? 'Could not reach the server. Please try again.' : ex.message; b.disabled = false; b.textContent = 'Save email'; });
+    };
+  }
 
   /* ---------- phone number: show it, or let the person add / change it ---------- */
   function renderPhone(edit) {
@@ -203,7 +233,7 @@ footer a{color:#fff}
 
       '<div class="panel"><h2>Your details</h2><table class="kv">' +
       '<tr><th>Name</th><td>' + esc(s.name) + '</td></tr>' +
-      '<tr><th>Email</th><td>' + esc(s.email) + '</td></tr>' +
+      '<tr><th>Email</th><td id="emailCell"></td></tr>' +
       '<tr><th>Phone</th><td id="phoneCell"></td></tr>' +
       '<tr><th>Package</th><td>' + esc(pkgLabel(s.package)) + ' <span class="state ok">Paid</span></td></tr></table></div>' +
 
@@ -225,7 +255,7 @@ footer a{color:#fff}
 
       (s.admin ? '<p class="note"><a href="#" id="signOut">Exit admin view</a></p>' : '<p class="note"><a href="summit.html">Back to the summit page</a> &nbsp;|&nbsp; <a href="#" id="signOut">Sign out</a></p>');
     if (s.admin && $('exitAdmin')) $('exitAdmin').onclick = function (e) { e.preventDefault(); $('signOut').click(); };
-    renderPhone(false);
+    renderEmail(false); renderPhone(false);
     $('certBtn').onclick = getCertificate;
     $('rcptBtn').onclick = function () { downloadReceipt(null); };
     receipts = null; listReceipts();

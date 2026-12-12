@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Register | CleverMent Tech Summit 1.0</title>
 <meta name="theme-color" content="#0A1C52">
 <meta name="color-scheme" content="light">
@@ -90,10 +91,11 @@ footer a{color:#fff}
   <input class="t" id="rEmail" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="your@email.com" required>
   <label class="f" for="rPhone">Phone number (WhatsApp is best)</label>
   <input class="t" id="rPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 08012345678" required>
-  <label class="f" for="rCode">Discount code (optional)</label>
-  <input class="t" id="rCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Code (for VBC members ONLY)" style="text-transform:uppercase">
+  <label class="f" for="rCode">Code (for VBC members ONLY)</label>
+  <input class="t" id="rCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" style="text-transform:uppercase">
   <div id="codeMsg" class="secure" role="status"></div>
-  <p class="secure">Use an email you can always open. You will use it to sign in again and download your handbooks and certificate.</p>
+  <p class="secure">Use an email you can open. You will sign in with this email and your phone number. Sharing an email with family or friends is fine, as long as each person uses their own name and phone number.</p>
+  <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website<input type="text" id="rWebsite" tabindex="-1" autocomplete="off"></label></div>
   <div class="err" id="regErr" role="alert"></div>
   <button class="btn btn-accent" type="submit" id="regBtn" style="width:100%;margin-top:6px">Continue to secure payment</button>
   <p class="secure">Payments are processed by Flutterwave. CleverMent never sees or stores your card details.</p>
@@ -157,12 +159,12 @@ footer a{color:#fff}
     var digits = phone.replace(/[^0-9]/g, '');
     if (digits.length < 10 || digits.length > 15) { err.textContent = 'Please type a valid phone number.'; $('rPhone').focus(); return; }
     var btn = $('regBtn'); btn.disabled = true; btn.textContent = 'Opening secure payment...';
-    fetch(API + '/api/summit/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, phone: phone, package: pkg, code: $('rCode').value.trim() }) })
+    fetch(API + '/api/summit/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, phone: phone, package: pkg, code: $('rCode').value.trim(), website: $('rWebsite').value }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.error || 'Something went wrong.');
         try { localStorage.setItem('cm_summit_email', email); } catch (x) {}
-        if (res.d.alreadyPaid) { saveSession({ token: res.d.token, name: res.d.name, email: email, package: res.d.package }); location.href = 'member.html'; return; }
+        if (res.d.alreadyPaid) { location.href = 'signin.html?already=1'; return; }
         location.href = res.d.link;
       })
       .catch(function (ex) { err.textContent = ex.message === 'Failed to fetch' ? 'Could not reach the server. It may be waking up: wait a moment and tap again.' : ex.message; btn.disabled = false; btn.textContent = 'Continue to secure payment'; });
