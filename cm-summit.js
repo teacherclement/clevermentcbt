@@ -180,7 +180,7 @@
         '<div class="sm-bar"><input type="search" id="smSearch" placeholder="Search name, email or phone" aria-label="Search participants"><button type="button" class="sm-btn pri" id="smAddToggle">' + ic(I.plus) + 'Add attendee</button><button type="button" class="sm-btn" id="smRefresh" aria-label="Refresh">' + ic(I.refresh) + '</button></div>' +
         '<div class="sm-add" id="smAdd"><input class="sm-in" id="smAName" placeholder="Full name" maxlength="80"><input class="sm-in" id="smAEmail" type="email" placeholder="Email" maxlength="160"><input class="sm-in" id="smAPhone" type="tel" placeholder="Phone number" maxlength="20"><select class="sm-in" id="smAPkg"><option value="2days">2-Day Package</option><option value="2weeks">2-Week Package</option></select><input class="sm-in" id="smANote" placeholder="Note (e.g. paid cash)" maxlength="300"><button type="button" class="sm-btn pri" id="smASave">Save paid attendee</button></div>' +
         '<div class="sm-chips" id="smChips">' +
-          '<button type="button" class="sm-chip on" data-f="paid">Paid</button><button type="button" class="sm-chip" data-f="nophone">No phone</button><button type="button" class="sm-chip" data-f="2days">2-Day</button><button type="button" class="sm-chip" data-f="2weeks">2-Week</button><button type="button" class="sm-chip" data-f="pending">Not paid</button><button type="button" class="sm-chip" data-f="all">All</button>' +
+          '<button type="button" class="sm-chip on" data-f="paid">Paid</button><button type="button" class="sm-chip" data-f="nophone">No phone</button><button type="button" class="sm-chip" data-f="coupon">Church code</button><button type="button" class="sm-chip" data-f="2days">2-Day</button><button type="button" class="sm-chip" data-f="2weeks">2-Week</button><button type="button" class="sm-chip" data-f="pending">Not paid</button><button type="button" class="sm-chip" data-f="all">All</button>' +
         '</div>' +
         '<div id="smList"></div>' +
       '</div>' +
@@ -194,7 +194,7 @@
 
       '<div class="sm-sec" data-sec="export">' +
         '<div class="sm-box"><h4>' + ic(I.users) + 'Who should be in the file?</h4>' +
-          '<select class="sm-in" id="smGroup" style="width:100%"><option value="paid">Everyone who has paid</option><option value="2days">2-Day Package (paid)</option><option value="2weeks">2-Week Package (paid)</option><option value="nophone">Paid, no phone number yet</option><option value="pending">Started but not paid</option><option value="all">Everyone (paid and not paid)</option></select>' +
+          '<select class="sm-in" id="smGroup" style="width:100%"><option value="paid">Everyone who has paid</option><option value="2days">2-Day Package (paid)</option><option value="2weeks">2-Week Package (paid)</option><option value="nophone">Paid, no phone number yet</option><option value="coupon">Used the church discount code</option><option value="pending">Started but not paid</option><option value="all">Everyone (paid and not paid)</option></select>' +
           '<p class="sm-note" id="smGroupCount"></p></div>' +
         '<div class="sm-ex">' +
           '<div class="sm-excard"><div class="ico i-v">' + ic(I.pdf, 20) + '</div><b>Participant list</b><p>Branded PDF with name, email, phone, package, payment and attendance.</p><button type="button" class="sm-btn pri" id="smPdf">Download PDF</button></div>' +
@@ -252,12 +252,13 @@
       if (g === 'paid') return paid;
       if (g === '2days' || g === '2weeks') return paid && r.package === g;
       if (g === 'nophone') return paid && !r.phone;
+      if (g === 'coupon') return paid && !!r.coupon;
       if (g === 'pending') return !paid;
       return true;
     }).sort(function (a, b) { return String(a.name).toLowerCase() < String(b.name).toLowerCase() ? -1 : 1; });
   }
   function groupLabel(g) {
-    return { paid: 'All paid attendees', '2days': '2-Day Package (paid)', '2weeks': '2-Week Package (paid)', nophone: 'Paid, no phone number yet', pending: 'Started but not paid', all: 'Everyone' }[g] || g;
+    return { paid: 'All paid attendees', '2days': '2-Day Package (paid)', '2weeks': '2-Week Package (paid)', nophone: 'Paid, no phone number yet', coupon: 'Used the church discount code', pending: 'Started but not paid', all: 'Everyone' }[g] || g;
   }
   function matches(r, t) {
     if (!t) return true;
@@ -275,7 +276,8 @@
       ['i-g', I.cash, naira(t.revenue), 'Total paid'],
       ['i-b', I.check, (t.attended || 0) + ' / ' + (t.paid || 0), 'Checked in'],
       ['i-o', I.clock, t.pending || 0, 'Started, not paid'],
-      ['i-r', I.phone, noPhone, 'Missing phone number']
+      ['i-r', I.phone, noPhone, 'Missing phone number'],
+      ['i-v', I.cash, paid.filter(function (r) { return r.coupon; }).length, 'Used church code']
     ].map(function (k) { return '<div class="sm-kpi"><div class="ico ' + k[0] + '">' + ic(k[1], 18) + '</div><b>' + k[2] + '</b><span>' + k[3] + '</span></div>'; }).join('');
 
     var a = t.twoDays || 0, b = t.twoWeeks || 0, tot = a + b;
@@ -310,7 +312,7 @@
     box.innerHTML = '<p class="sm-note" style="margin:0 0 8px">' + rows.length + ' ' + (rows.length === 1 ? 'person' : 'people') + '</p>' + rows.map(function (r) {
       var paid = r.status === 'paid';
       return '<div class="sm-card" data-id="' + esc(r.id) + '"><div class="sm-av av-' + esc(r.package) + '">' + esc(initials(r.name)) + '</div><div class="sm-main">' +
-        '<div class="sm-name">' + esc(r.name) + '<span class="sm-pill p' + esc(r.package) + '">' + pkgName(r.package) + '</span><span class="sm-pill ' + (paid ? 'paid' : 'pending') + '">' + (paid ? 'Paid' : 'Not paid') + '</span>' + (r.source === 'manual' ? '<span class="sm-pill man">added by admin</span>' : '') + (r.attended ? '<span class="sm-pill paid">Attended</span>' : '') + '</div>' +
+        '<div class="sm-name">' + esc(r.name) + '<span class="sm-pill p' + esc(r.package) + '">' + pkgName(r.package) + '</span><span class="sm-pill ' + (paid ? 'paid' : 'pending') + '">' + (paid ? 'Paid' : 'Not paid') + '</span>' + (r.source === 'manual' ? '<span class="sm-pill man">added by admin</span>' : '') + (r.coupon ? '<span class="sm-pill p2weeks">' + esc(r.coupon) + '</span>' : '') + (r.attended ? '<span class="sm-pill paid">Attended</span>' : '') + '</div>' +
         '<div class="sm-sub">' + esc(r.email) + '</div>' +
         '<div class="sm-sub">' + (r.phone ? esc(r.phone) : '<span class="sm-warn">No phone number yet</span>') + ' &middot; ' + naira(r.amount) + ' &middot; ' + fmtDate(r.paid_at || r.created_at) + '</div>' +
         '<div class="sm-acts">' +
@@ -398,9 +400,9 @@
   function exportCsv() {
     var rows = group($('smGroup').value);
     if (!rows.length) { $('smExMsg').textContent = 'Nothing to download for this list.'; return; }
-    var lines = [['Name', 'Email', 'Phone', 'Package', 'Amount (NGN)', 'Status', 'Attended', 'Source', 'Date', 'Note'].map(csvCell).join(',')];
+    var lines = [['Name', 'Email', 'Phone', 'Package', 'Amount (NGN)', 'Status', 'Attended', 'Source', 'Discount code', 'Date', 'Note'].map(csvCell).join(',')];
     rows.forEach(function (r) {
-      lines.push([r.name, r.email, r.phone || '', pkgName(r.package), r.amount, r.status, r.attended ? 'Yes' : 'No', r.source, fmtDate(r.paid_at || r.created_at), r.note].map(csvCell).join(','));
+      lines.push([r.name, r.email, r.phone || '', pkgName(r.package), r.amount, r.status, r.attended ? 'Yes' : 'No', r.source, r.coupon || '', fmtDate(r.paid_at || r.created_at), r.note].map(csvCell).join(','));
     });
     var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tech-summit-participants.csv';

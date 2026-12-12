@@ -27,6 +27,8 @@ a{color:var(--blue)}
 .brand img{height:34px;width:auto;background:#fff;border-radius:8px;padding:3px 6px}
 .top nav{display:flex;gap:16px;align-items:center;font-size:.92rem}
 .top nav a{color:#fff;text-decoration:none;opacity:.88}
+.top nav a{white-space:nowrap}
+@media(max-width:420px){.brand span{font-size:.82rem}.top nav{gap:12px;font-size:.84rem}}
 main{flex:1;padding:28px 0 40px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 22px;font:700 1rem var(--body);cursor:pointer;text-decoration:none;min-height:48px}
 .btn:focus-visible,a:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--cyan);outline-offset:2px}
@@ -88,6 +90,9 @@ footer a{color:#fff}
   <input class="t" id="rEmail" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="your@email.com" required>
   <label class="f" for="rPhone">Phone number (WhatsApp is best)</label>
   <input class="t" id="rPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 08012345678" required>
+  <label class="f" for="rCode">Discount code (optional)</label>
+  <div style="display:flex;gap:8px"><input class="t" id="rCode" type="text" autocomplete="off" autocapitalize="characters" maxlength="30" placeholder="Church members: type your code" style="flex:1"><button class="btn btn-ghost" type="button" id="codeBtn" style="min-height:50px">Apply</button></div>
+  <div id="codeMsg" class="secure" role="status"></div>
   <p class="secure">Use an email you can always open. You will use it to sign in again and download your handbooks and certificate.</p>
   <div class="err" id="regErr" role="alert"></div>
   <button class="btn btn-accent" type="submit" id="regBtn" style="width:100%;margin-top:6px">Continue to secure payment</button>
@@ -109,9 +114,35 @@ footer a{color:#fff}
   var q = new URLSearchParams(location.search), want = q.get('pkg');
   if (want === '2days' || want === '2weeks') { var r = document.querySelector('input[name=pkg][value="' + want + '"]'); if (r) r.checked = true; }
   try { var se = localStorage.getItem('cm_summit_email'); if (se) $('rEmail').value = se; } catch (x) {}
-  fetch(API + '/api/summit/info').then(function (r) { return r.json(); }).then(function (d) {
-    (d.packages || []).forEach(function (p) { var el = document.querySelector('[data-price="' + p.id + '"]'); if (el) el.textContent = naira(p.amount); });
-  }).catch(function () {});
+
+  /* ---------- discount code ---------- */
+  var base = { '2days': 1000, '2weeks': 10000 }, applied = null;
+  function currentPkg() { return (document.querySelector('input[name=pkg]:checked') || {}).value; }
+  function showPrices() {
+    ['2days', '2weeks'].forEach(function (id) {
+      var el = document.querySelector('[data-price="' + id + '"]'); if (!el) return;
+      el.innerHTML = (applied && applied.pkg === id) ? '<s style="color:#8A94B3;font-size:.9rem;font-weight:600">' + naira(applied.original) + '</s> ' + naira(applied.amount) : naira(base[id]);
+    });
+  }
+  fetch(API + '/api/summit/info').then(function (r) { return r.json(); }).then(function (d) { (d.packages || []).forEach(function (p) { base[p.id] = p.amount; }); showPrices(); }).catch(function () {});
+  function checkCode(silent) {
+    var code = $('rCode').value.trim(), box = $('codeMsg');
+    applied = null; showPrices();
+    if (!code) { box.textContent = ''; return Promise.resolve(); }
+    box.style.color = ''; box.textContent = 'Checking code...';
+    return fetch(API + '/api/summit/discount', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, package: currentPkg(), email: $('rEmail').value.trim().toLowerCase() }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) { box.style.color = '#D64545'; box.textContent = res.d.error || 'That code is not valid.'; return; }
+        applied = { pkg: currentPkg(), original: res.d.original, amount: res.d.amount };
+        box.style.color = '#13935F'; box.textContent = 'Discount applied: you pay ' + naira(res.d.amount) + ' instead of ' + naira(res.d.original) + '.';
+        showPrices();
+      })
+      .catch(function () { box.style.color = '#D64545'; box.textContent = 'Could not check the code. Please try again.'; });
+  }
+  $('codeBtn').addEventListener('click', function () { checkCode(); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=pkg]'), function (rb) { rb.addEventListener('change', function () { if ($('rCode').value.trim()) checkCode(); }); });
+
   $('regForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var err = $('regErr'); err.textContent = '';
@@ -122,7 +153,7 @@ footer a{color:#fff}
     var digits = phone.replace(/[^0-9]/g, '');
     if (digits.length < 10 || digits.length > 15) { err.textContent = 'Please type a valid phone number.'; $('rPhone').focus(); return; }
     var btn = $('regBtn'); btn.disabled = true; btn.textContent = 'Opening secure payment...';
-    fetch(API + '/api/summit/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, phone: phone, package: pkg }) })
+    fetch(API + '/api/summit/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, phone: phone, package: pkg, code: $('rCode').value.trim() }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.error || 'Something went wrong.');
