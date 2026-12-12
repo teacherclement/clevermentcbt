@@ -91,7 +91,7 @@ footer a{color:#fff}
   <label class="f" for="rPhone">Phone number (WhatsApp is best)</label>
   <input class="t" id="rPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 08012345678" required>
   <label class="f" for="rCode">Discount code (optional)</label>
-  <div style="display:flex;gap:8px"><input class="t" id="rCode" type="text" autocomplete="off" autocapitalize="characters" maxlength="30" placeholder="Church members: type your code" style="flex:1"><button class="btn btn-ghost" type="button" id="codeBtn" style="min-height:50px">Apply</button></div>
+  <input class="t" id="rCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Code (for VBC members ONLY)" style="text-transform:uppercase">
   <div id="codeMsg" class="secure" role="status"></div>
   <p class="secure">Use an email you can always open. You will use it to sign in again and download your handbooks and certificate.</p>
   <div class="err" id="regErr" role="alert"></div>
@@ -140,7 +140,11 @@ footer a{color:#fff}
       })
       .catch(function () { box.style.color = '#D64545'; box.textContent = 'Could not check the code. Please try again.'; });
   }
-  $('codeBtn').addEventListener('click', function () { checkCode(); });
+  /* the code is checked on its own as they type (no Apply button), and again by the server when they continue to payment */
+  var codeTimer = null;
+  $('rCode').addEventListener('input', function () { clearTimeout(codeTimer); applied = null; showPrices(); if (!this.value.trim()) { $('codeMsg').textContent = ''; return; } codeTimer = setTimeout(checkCode, 700); });
+  $('rCode').addEventListener('blur', function () { if (this.value.trim()) { clearTimeout(codeTimer); checkCode(); } });
+  $('rEmail').addEventListener('blur', function () { if ($('rCode').value.trim()) checkCode(); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name=pkg]'), function (rb) { rb.addEventListener('change', function () { if ($('rCode').value.trim()) checkCode(); }); });
 
   $('regForm').addEventListener('submit', function (e) {
