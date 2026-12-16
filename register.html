@@ -109,7 +109,7 @@ footer a{color:#fff}
   <input class="t" id="rEmail" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="your@email.com" required>
   <label class="f" for="rPhone">Phone number (WhatsApp is best)</label>
   <input class="t" id="rPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 08012345678" required>
-  <label class="f" for="rCode">Code (for VBC members ONLY: 25% off for 2 or more days)</label>
+  <label class="f" for="rCode">Code (for VBC members ONLY)</label>
   <input class="t" id="rCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" style="text-transform:uppercase">
   <div id="codeMsg" class="secure" role="status"></div>
   <p class="secure">Use an email you can open. You will sign in with this email and your phone number. Sharing an email with family or friends is fine, as long as each person uses their own name and phone number.</p>
@@ -202,7 +202,7 @@ footer a{color:#fff}
   }
   /* the code is checked on its own as they type (no Apply button), and again by the server when they continue to payment */
   var codeTimer = null;
-  $('rCode').addEventListener('input', function () { clearTimeout(codeTimer); applied = null; showPrices(); if (!this.value.trim()) { $('codeMsg').textContent = ''; return; } codeTimer = setTimeout(checkCode, 700); });
+  $('rCode').addEventListener('input', function () { clearTimeout(codeTimer); applied = null; showPrices(); updateTotal(); if (!this.value.trim()) { $('codeMsg').textContent = ''; return; } codeTimer = setTimeout(checkCode, 700); });
   $('rCode').addEventListener('blur', function () { if (this.value.trim()) { clearTimeout(codeTimer); checkCode(); } });
   $('rEmail').addEventListener('blur', function () { if ($('rCode').value.trim()) checkCode(); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name=pkg]'), function (rb) { rb.addEventListener('change', function () { syncPkg(); if ($('rCode').value.trim()) checkCode(); }); });
