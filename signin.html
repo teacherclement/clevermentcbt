@@ -134,7 +134,7 @@ footer a{color:#fff}
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.error || 'Could not sign you in.');
         try { localStorage.setItem('cm_summit_email', email); } catch (x) {}
-        saveSession({ token: res.d.token, name: res.d.name, email: email, phone: res.d.phone, package: res.d.package, attended: res.d.attended });
+        saveSession({ token: res.d.token, name: res.d.name, email: email, phone: res.d.phone, package: res.d.package, days: res.d.days || [], attended: res.d.attended });
         location.href = 'member.html';
       })
       .catch(function (ex) { box.innerHTML = '<div class="msg bad">' + esc(ex.message === 'Failed to fetch' ? 'Could not reach the server. It may be waking up: wait a moment and try again.' : ex.message) + '</div>'; btn.disabled = false; btn.textContent = 'Sign in'; });

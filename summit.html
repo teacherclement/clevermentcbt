@@ -336,6 +336,19 @@ footer a{color:#fff}
         </ul>
         <a class="btn btn-blue" href="register.html?pkg=2days">Register for 2 days</a>
       </article>
+      <article class="plan">
+        <h3>Pick-Your-Days</h3>
+        <div class="price"><span data-price="days">₦1,500</span> <small style="font-size:.9rem;font-weight:600;color:var(--muted)">per day</small></div>
+        <p class="when">Joining late? Choose only the days you can attend, from Wed 16 to Thu 24 December, 10am to 12pm</p>
+        <ul>
+          <li>Pay only for the days you pick</li>
+          <li>Faceless YouTube and AI Automation sessions</li>
+          <li>2-Week Handbook (PDF) the moment you pay</li>
+          <li>Add more days later and pay only for the new ones</li>
+          <li>Summit WhatsApp group access</li>
+        </ul>
+        <a class="btn btn-blue" href="register.html?pkg=days">Choose my days</a>
+      </article>
       <article class="plan best">
         <span class="ribbon">Best value: the full experience</span>
         <h3>2-Week Package</h3>
@@ -452,7 +465,7 @@ footer a{color:#fff}
 </a>
 
 <div class="sticky" id="sticky">
-  <small>Tech Summit 1.0<br>from <b id="stickyPrice">₦1,000</b></small>
+  <small>Tech Summit 1.0<br>from <b id="stickyPrice">₦1,500 / day</b></small>
   <a class="btn btn-accent" href="register.html" data-reg>Register</a>
 </div>
 
@@ -463,7 +476,7 @@ footer a{color:#fff}
   var WA_GROUP = 'https://chat.whatsapp.com/IbvQHAnIZZoHPp7UvWGjAC?s=cl&p=a&iam=2';
   var START = new Date('2026-12-14T10:00:00+01:00').getTime();
   var END = new Date('2026-12-24T12:00:00+01:00').getTime();
-  var prices = { '2days': 1000, '2weeks': 10000 };
+  var prices = { '2days': 1000, '2weeks': 10000, 'days': 1500 };
   var session = null; // { token, name, email, package, attended }
 
   function $(id) { return document.getElementById(id); }
@@ -489,7 +502,7 @@ footer a{color:#fff}
   /* ---------- live prices + count from the server ---------- */
   function applyPrices() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-price]'), function (el) { el.textContent = naira(prices[el.getAttribute('data-price')]); });
-    $('stickyPrice').textContent = naira(prices['2days']);
+    $('stickyPrice').textContent = naira(prices['days']) + ' / day';
   }
   fetch(API + '/api/summit/info').then(function (r) { return r.json(); }).then(function (d) {
     (d.packages || []).forEach(function (p) { prices[p.id] = p.amount; });

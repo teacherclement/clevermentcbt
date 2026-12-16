@@ -18,7 +18,7 @@
   function naira(n) { return '\u20A6' + Number(n || 0).toLocaleString('en-NG'); }
   function fmtDate(v) { var d = new Date(v); return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
   function token() { return localStorage.getItem('cleverment_admin_token') || ''; }
-  function pkgName(p) { return p === '2weeks' ? '2-Week' : '2-Day'; }
+  function pkgName(p, days) { return p === '2weeks' ? '2-Week' : p === 'days' ? ('Days ' + (String(days || '').split(',').filter(Boolean).join(', ') || '?')) : '2-Day'; }
   function initials(n) { var p = String(n || '?').trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
   function intlPhone(p) { var d = String(p || '').replace(/[^0-9]/g, ''); if (d.charAt(0) === '0') d = '234' + d.slice(1); return d; }
   function ic(p, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 16) + '" height="' + (s || 16) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
@@ -112,13 +112,13 @@
       /* people */
       '.sm-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:13px;margin-bottom:9px;box-shadow:0 1px 2px rgba(10,28,82,.04)}',
       '.sm-av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}',
-      '.av-2days{background:linear-gradient(135deg,#47B4FF,#1F6BFF)}.av-2weeks{background:linear-gradient(135deg,#8F73FF,#6D28D9)}',
+      '.av-2days{background:linear-gradient(135deg,#47B4FF,#1F6BFF)}.av-2weeks{background:linear-gradient(135deg,#8F73FF,#6D28D9)}.av-days{background:linear-gradient(135deg,#34D399,#059669)}',
       '.sm-main{flex:1;min-width:0}',
       '.sm-name{font-weight:800;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--n)}',
       '.sm-sub{font-size:12.5px;color:var(--mut);overflow-wrap:anywhere;margin-top:2px}',
       '.sm-warn{color:var(--warn);font-weight:700}',
       '.sm-pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:800}',
-      '.sm-pill.p2days{background:rgba(31,107,255,.12);color:var(--b)}.sm-pill.p2weeks{background:rgba(124,58,237,.14);color:var(--v2)}',
+      '.sm-pill.p2days{background:rgba(31,107,255,.12);color:var(--b)}.sm-pill.p2weeks{background:rgba(124,58,237,.14);color:var(--v2)}.sm-pill.pdays{background:rgba(5,150,105,.14);color:#047857}',
       '.sm-pill.paid{background:rgba(19,147,95,.14);color:var(--ok)}.sm-pill.pending{background:rgba(178,115,0,.14);color:var(--warn)}.sm-pill.man{background:#EEF2FC;color:var(--mut)}',
       '.sm-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}',
       /* check-in */
@@ -178,9 +178,9 @@
 
       '<div class="sm-sec" data-sec="people">' +
         '<div class="sm-bar"><input type="search" id="smSearch" placeholder="Search name, email or phone" aria-label="Search participants"><button type="button" class="sm-btn pri" id="smAddToggle">' + ic(I.plus) + 'Add attendee</button><button type="button" class="sm-btn" id="smRefresh" aria-label="Refresh">' + ic(I.refresh) + '</button></div>' +
-        '<div class="sm-add" id="smAdd"><input class="sm-in" id="smAName" placeholder="Full name" maxlength="80"><input class="sm-in" id="smAEmail" type="email" placeholder="Email" maxlength="160"><input class="sm-in" id="smAPhone" type="tel" placeholder="Phone number" maxlength="20"><select class="sm-in" id="smAPkg"><option value="2days">2-Day Package</option><option value="2weeks">2-Week Package</option></select><input class="sm-in" id="smANote" placeholder="Note (e.g. paid cash)" maxlength="300"><button type="button" class="sm-btn pri" id="smASave">Save paid attendee</button></div>' +
+        '<div class="sm-add" id="smAdd"><input class="sm-in" id="smAName" placeholder="Full name" maxlength="80"><input class="sm-in" id="smAEmail" type="email" placeholder="Email" maxlength="160"><input class="sm-in" id="smAPhone" type="tel" placeholder="Phone number" maxlength="20"><select class="sm-in" id="smAPkg"><option value="2days">2-Day Package</option><option value="2weeks">2-Week Package</option><option value="days">Pick-Your-Days</option></select><input class="sm-in" id="smADays" placeholder="Days if Pick-Your-Days, e.g. 3,4,7" maxlength="20"><input class="sm-in" id="smANote" placeholder="Note (e.g. paid cash)" maxlength="300"><button type="button" class="sm-btn pri" id="smASave">Save paid attendee</button></div>' +
         '<div class="sm-chips" id="smChips">' +
-          '<button type="button" class="sm-chip on" data-f="paid">Paid</button><button type="button" class="sm-chip" data-f="nophone">No phone</button><button type="button" class="sm-chip" data-f="coupon">Church code</button><button type="button" class="sm-chip" data-f="2days">2-Day</button><button type="button" class="sm-chip" data-f="2weeks">2-Week</button><button type="button" class="sm-chip" data-f="pending">Not paid</button><button type="button" class="sm-chip" data-f="all">All</button>' +
+          '<button type="button" class="sm-chip on" data-f="paid">Paid</button><button type="button" class="sm-chip" data-f="nophone">No phone</button><button type="button" class="sm-chip" data-f="coupon">Church code</button><button type="button" class="sm-chip" data-f="2days">2-Day</button><button type="button" class="sm-chip" data-f="2weeks">2-Week</button><button type="button" class="sm-chip" data-f="days">Pick-Your-Days</button><button type="button" class="sm-chip" data-f="pending">Not paid</button><button type="button" class="sm-chip" data-f="all">All</button>' +
         '</div>' +
         '<div id="smList"></div>' +
       '</div>' +
@@ -194,7 +194,7 @@
 
       '<div class="sm-sec" data-sec="export">' +
         '<div class="sm-box"><h4>' + ic(I.users) + 'Who should be in the file?</h4>' +
-          '<select class="sm-in" id="smGroup" style="width:100%"><option value="paid">Everyone who has paid</option><option value="2days">2-Day Package (paid)</option><option value="2weeks">2-Week Package (paid)</option><option value="nophone">Paid, no phone number yet</option><option value="coupon">Used the church discount code</option><option value="pending">Started but not paid</option><option value="all">Everyone (paid and not paid)</option></select>' +
+          '<select class="sm-in" id="smGroup" style="width:100%"><option value="paid">Everyone who has paid</option><option value="2days">2-Day Package (paid)</option><option value="2weeks">2-Week Package (paid)</option><option value="days">Pick-Your-Days (paid)</option><option value="nophone">Paid, no phone number yet</option><option value="coupon">Used the church discount code</option><option value="pending">Started but not paid</option><option value="all">Everyone (paid and not paid)</option></select>' +
           '<p class="sm-note" id="smGroupCount"></p></div>' +
         '<div class="sm-ex">' +
           '<div class="sm-excard"><div class="ico i-v">' + ic(I.pdf, 20) + '</div><b>Participant list</b><p>Branded PDF with name, email, phone, package, payment and attendance.</p><button type="button" class="sm-btn pri" id="smPdf">Download PDF</button></div>' +
@@ -250,7 +250,7 @@
     return data.rows.filter(function (r) {
       var paid = r.status === 'paid';
       if (g === 'paid') return paid;
-      if (g === '2days' || g === '2weeks') return paid && r.package === g;
+      if (g === '2days' || g === '2weeks' || g === 'days') return paid && r.package === g;
       if (g === 'nophone') return paid && !r.phone;
       if (g === 'coupon') return paid && !!r.coupon;
       if (g === 'pending') return !paid;
@@ -258,7 +258,7 @@
     }).sort(function (a, b) { return String(a.name).toLowerCase() < String(b.name).toLowerCase() ? -1 : 1; });
   }
   function groupLabel(g) {
-    return { paid: 'All paid attendees', '2days': '2-Day Package (paid)', '2weeks': '2-Week Package (paid)', nophone: 'Paid, no phone number yet', coupon: 'Used the church discount code', pending: 'Started but not paid', all: 'Everyone' }[g] || g;
+    return { paid: 'All paid attendees', '2days': '2-Day Package (paid)', '2weeks': '2-Week Package (paid)', days: 'Pick-Your-Days (paid)', nophone: 'Paid, no phone number yet', coupon: 'Used the church discount code', pending: 'Started but not paid', all: 'Everyone' }[g] || g;
   }
   function matches(r, t) {
     if (!t) return true;
@@ -280,9 +280,9 @@
       ['i-v', I.cash, paid.filter(function (r) { return r.coupon; }).length, 'Used church code']
     ].map(function (k) { return '<div class="sm-kpi"><div class="ico ' + k[0] + '">' + ic(k[1], 18) + '</div><b>' + k[2] + '</b><span>' + k[3] + '</span></div>'; }).join('');
 
-    var a = t.twoDays || 0, b = t.twoWeeks || 0, tot = a + b;
-    $('smSplit').innerHTML = tot ? '<i style="width:' + (a / tot * 100) + '%;background:linear-gradient(90deg,#47B4FF,#1F6BFF)"></i><i style="width:' + (b / tot * 100) + '%;background:linear-gradient(90deg,#8F73FF,#6D28D9)"></i>' : '';
-    $('smLegend').innerHTML = '<span><span class="sm-dot" style="background:#1F6BFF"></span><b>' + a + '</b> 2-Day (' + naira(a * 1000) + ' if full price)</span><span><span class="sm-dot" style="background:#6D28D9"></span><b>' + b + '</b> 2-Week</span>';
+    var a = t.twoDays || 0, b = t.twoWeeks || 0, c = t.dayPass || 0, tot = a + b + c;
+    $('smSplit').innerHTML = tot ? '<i style="width:' + (a / tot * 100) + '%;background:linear-gradient(90deg,#47B4FF,#1F6BFF)"></i><i style="width:' + (b / tot * 100) + '%;background:linear-gradient(90deg,#8F73FF,#6D28D9)"></i><i style="width:' + (c / tot * 100) + '%;background:linear-gradient(90deg,#34D399,#059669)"></i>' : '';
+    $('smLegend').innerHTML = '<span><span class="sm-dot" style="background:#1F6BFF"></span><b>' + a + '</b> 2-Day (' + naira(a * 1000) + ' if full price)</span><span><span class="sm-dot" style="background:#6D28D9"></span><b>' + b + '</b> 2-Week</span><span><span class="sm-dot" style="background:#059669"></span><b>' + c + '</b> Pick-Your-Days</span>';
 
     var todo = [];
     if (noPhone) todo.push('<div class="sm-todo"><div><b>' + noPhone + ' paid ' + (noPhone === 1 ? 'person has' : 'people have') + ' no phone number</b><span>Open their page and add it for them, or they can add it when they sign in.</span></div><button type="button" class="sm-btn pri" data-go="nophone">Show them</button></div>');
@@ -296,7 +296,7 @@
 
     var recent = paid.slice().sort(function (x, y) { return new Date(y.paid_at || y.created_at) - new Date(x.paid_at || x.created_at); }).slice(0, 5);
     $('smRecent').innerHTML = recent.length ? recent.map(function (r) {
-      return '<div class="sm-recent"><div class="sm-av av-' + esc(r.package) + '" style="width:34px;height:34px;font-size:12px">' + esc(initials(r.name)) + '</div><div class="sm-main"><div class="sm-name">' + esc(r.name) + '</div><div class="sm-sub">' + pkgName(r.package) + ' &middot; ' + fmtDate(r.paid_at || r.created_at) + '</div></div><span class="sm-pill paid">' + naira(r.amount) + '</span></div>';
+      return '<div class="sm-recent"><div class="sm-av av-' + esc(r.package) + '" style="width:34px;height:34px;font-size:12px">' + esc(initials(r.name)) + '</div><div class="sm-main"><div class="sm-name">' + esc(r.name) + '</div><div class="sm-sub">' + pkgName(r.package, r.days) + ' &middot; ' + fmtDate(r.paid_at || r.created_at) + '</div></div><span class="sm-pill paid">' + naira(r.amount) + '</span></div>';
     }).join('') : '<div class="sm-empty">No paid registrations yet.</div>';
 
     $('smNPeople').textContent = t.paid || 0;
@@ -312,7 +312,7 @@
     box.innerHTML = '<p class="sm-note" style="margin:0 0 8px">' + rows.length + ' ' + (rows.length === 1 ? 'person' : 'people') + '</p>' + rows.map(function (r) {
       var paid = r.status === 'paid';
       return '<div class="sm-card" data-id="' + esc(r.id) + '"><div class="sm-av av-' + esc(r.package) + '">' + esc(initials(r.name)) + '</div><div class="sm-main">' +
-        '<div class="sm-name">' + esc(r.name) + '<span class="sm-pill p' + esc(r.package) + '">' + pkgName(r.package) + '</span><span class="sm-pill ' + (paid ? 'paid' : 'pending') + '">' + (paid ? 'Paid' : 'Not paid') + '</span>' + (r.source === 'manual' ? '<span class="sm-pill man">added by admin</span>' : '') + (r.coupon ? '<span class="sm-pill p2weeks">' + esc(r.coupon) + '</span>' : '') + (r.attended ? '<span class="sm-pill paid">Attended</span>' : '') + '</div>' +
+        '<div class="sm-name">' + esc(r.name) + '<span class="sm-pill p' + esc(r.package) + '">' + pkgName(r.package, r.days) + '</span><span class="sm-pill ' + (paid ? 'paid' : 'pending') + '">' + (paid ? 'Paid' : 'Not paid') + '</span>' + (r.source === 'manual' ? '<span class="sm-pill man">added by admin</span>' : '') + (r.coupon ? '<span class="sm-pill p2weeks">' + esc(r.coupon) + '</span>' : '') + (r.attended ? '<span class="sm-pill paid">Attended</span>' : '') + '</div>' +
         '<div class="sm-sub">' + esc(r.email) + '</div>' +
         '<div class="sm-sub">' + (r.phone ? esc(r.phone) : '<span class="sm-warn">No phone number yet</span>') + ' &middot; ' + naira(r.amount) + ' &middot; ' + fmtDate(r.paid_at || r.created_at) + '</div>' +
         '<div class="sm-acts">' +
@@ -345,7 +345,7 @@
     if (!rows.length) { box.innerHTML = '<div class="sm-empty">' + (ckFilter === 'todo' ? 'Everyone is checked in.' : 'No one here yet.') + '</div>'; return; }
     box.innerHTML = rows.map(function (r) {
       return '<div class="sm-ck' + (r.attended ? ' done' : '') + '" data-id="' + esc(r.id) + '"><div class="sm-av av-' + esc(r.package) + '" style="width:38px;height:38px;font-size:13px">' + esc(initials(r.name)) + '</div>' +
-        '<div class="sm-main"><div class="sm-name">' + esc(r.name) + '</div><div class="sm-sub">' + pkgName(r.package) + (r.phone ? ' &middot; ' + esc(r.phone) : '') + '</div></div>' +
+        '<div class="sm-main"><div class="sm-name">' + esc(r.name) + '</div><div class="sm-sub">' + pkgName(r.package, r.days) + (r.phone ? ' &middot; ' + esc(r.phone) : '') + '</div></div>' +
         '<label class="sm-sw" aria-label="Attended"><input type="checkbox" class="sm-att" ' + (r.attended ? 'checked' : '') + '><i></i></label></div>';
     }).join('');
     Array.prototype.forEach.call(box.querySelectorAll('.sm-ck'), function (row) {
@@ -385,8 +385,8 @@
     var name = $('smAName').value.trim(), email = $('smAEmail').value.trim();
     if (name.length < 2 || email.indexOf('@') < 1) { alert('Type a name and a valid email.'); return; }
     try {
-      await post('/api/admin/summit/registrations', { name: name, email: email, phone: $('smAPhone').value, package: $('smAPkg').value, note: $('smANote').value });
-      $('smAName').value = ''; $('smAEmail').value = ''; $('smAPhone').value = ''; $('smANote').value = ''; $('smAdd').classList.remove('open');
+      await post('/api/admin/summit/registrations', { name: name, email: email, phone: $('smAPhone').value, package: $('smAPkg').value, days: $('smADays').value, note: $('smANote').value });
+      $('smAName').value = ''; $('smAEmail').value = ''; $('smAPhone').value = ''; $('smANote').value = ''; $('smADays').value = ''; $('smAdd').classList.remove('open');
       await load(true);
     } catch (e) { alert(e.message); }
   }
@@ -402,7 +402,7 @@
     if (!rows.length) { $('smExMsg').textContent = 'Nothing to download for this list.'; return; }
     var lines = [['Name', 'Email', 'Phone', 'Package', 'Amount (NGN)', 'Status', 'Attended', 'Source', 'Discount code', 'Date', 'Note'].map(csvCell).join(',')];
     rows.forEach(function (r) {
-      lines.push([r.name, r.email, r.phone || '', pkgName(r.package), r.amount, r.status, r.attended ? 'Yes' : 'No', r.source, r.coupon || '', fmtDate(r.paid_at || r.created_at), r.note].map(csvCell).join(','));
+      lines.push([r.name, r.email, r.phone || '', pkgName(r.package, r.days), r.amount, r.status, r.attended ? 'Yes' : 'No', r.source, r.coupon || '', fmtDate(r.paid_at || r.created_at), r.note].map(csvCell).join(','));
     });
     var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tech-summit-participants.csv';
@@ -467,11 +467,11 @@
         return y + 8;
       }
       band(true);
-      var a2 = rows.filter(function (r) { return r.package === '2days'; }).length, w2 = rows.length - a2;
+      var a2 = rows.filter(function (r) { return r.package === '2days'; }).length, d2 = rows.filter(function (r) { return r.package === 'days'; }).length, w2 = rows.length - a2 - d2;
       doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
       doc.text(groupLabel(g) + ': ' + rows.length + (rows.length === 1 ? ' person' : ' people'), M, 40);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(90, 103, 136);
-      doc.text('2-Day: ' + a2 + '   |   2-Week: ' + w2 + '   |   Generated ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, 45.5);
+      doc.text('2-Day: ' + a2 + '   |   2-Week: ' + w2 + '   |   Pick-Your-Days: ' + d2 + '   |   Generated ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, 45.5);
       var y = head(50);
       rows.forEach(function (r, i) {
         if (y + RH > H - 14) { doc.addPage(); band(false); y = head(20); }
@@ -479,8 +479,8 @@
         doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.2); doc.line(M, y + RH, W - M, y + RH);
         doc.setTextColor(20, 32, 74); doc.setFontSize(9);
         var vals = sheet
-          ? [String(i + 1), r.name, r.phone || '', pkgName(r.package), '']
-          : [String(i + 1), r.name, r.email, r.phone || '-', pkgName(r.package), r.status === 'paid' ? 'Paid' : 'Not paid', r.attended ? 'Yes' : '', fmtDate(r.paid_at || r.created_at)];
+          ? [String(i + 1), r.name, r.phone || '', pkgName(r.package, r.days), '']
+          : [String(i + 1), r.name, r.email, r.phone || '-', pkgName(r.package, r.days), r.status === 'paid' ? 'Paid' : 'Not paid', r.attended ? 'Yes' : '', fmtDate(r.paid_at || r.created_at)];
         var x = M;
         vals.forEach(function (v, k) {
           doc.setFont('helvetica', k === 1 ? 'bold' : 'normal');

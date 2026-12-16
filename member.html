@@ -89,7 +89,7 @@ footer a{color:#fff}
   function $(id) { return document.getElementById(id); }
   function naira(n) { return '\u20A6' + Number(n).toLocaleString('en-NG'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function pkgLabel(p) { return p === '2weeks' ? '2-Week Package' : '2-Day Package'; }
+  function pkgLabel(p) { return p === '2weeks' ? '2-Week Package' : p === 'days' ? 'Pick-Your-Days' : '2-Day Package'; }
   function saveSession(s) { try { sessionStorage.setItem('cm_summit_session', JSON.stringify(s)); } catch (x) {} }
 
   var WA_GROUP = 'https://chat.whatsapp.com/IbvQHAnIZZoHPp7UvWGjAC?s=cl&p=a&iam=2';
@@ -143,7 +143,7 @@ footer a{color:#fff}
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.error || 'Could not open this page.');
-        var s = { token: token, name: res.d.name, email: res.d.email, phone: res.d.phone, package: res.d.package, attended: res.d.attended, admin: true };
+        var s = { token: token, name: res.d.name, email: res.d.email, phone: res.d.phone, package: res.d.package, days: res.d.days || [], attended: res.d.attended, admin: true };
         saveSession(s); show(s, 'Admin view: ' + s.name);
       });
   }
@@ -155,7 +155,7 @@ footer a{color:#fff}
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.error || 'Could not open your page.');
         try { localStorage.setItem('cm_summit_email', res.d.email); } catch (x) {}
-        var s = { token: res.d.token || token, name: res.d.name, email: res.d.email, phone: res.d.phone, package: res.d.package, attended: res.d.attended };
+        var s = { token: res.d.token || token, name: res.d.name, email: res.d.email, phone: res.d.phone, package: res.d.package, days: res.d.days || [], attended: res.d.attended };
         saveSession(s); show(s, headline);
       });
   }
@@ -223,7 +223,8 @@ footer a{color:#fff}
     $('state').classList.add('hidden');
     var m = $('member'); m.classList.remove('hidden');
     var wk = s.package === '2weeks';
-    var days = wk ? DAYS : DAYS.slice(0, 2);
+    var dp = s.package === 'days', myDays = s.days || [];
+    var days = wk ? DAYS : dp ? DAYS.filter(function (d, i) { return myDays.indexOf(i + 1) !== -1; }) : DAYS.slice(0, 2);
     var first = esc(String(s.name || '').split(' ')[0]);
     var hb = API + '/api/summit/handbook?token=' + encodeURIComponent(s.token) + '&which=';
     m.innerHTML =
@@ -242,10 +243,10 @@ footer a{color:#fff}
       '</table><p class="note"><b>Time:</b> 10:00am to 12:00pm on every session day.<br><b>Venue:</b> Victory Baptist Church, Agosi, Ifo.<br>Bring your smartphone and a notebook.</p></div>' +
 
       '<div class="panel"><h2>Your handbook' + (wk ? 's' : '') + '</h2><div class="actions">' +
-      '<a class="btn btn-accent" href="' + hb + '2day">Download 2-Day Handbook (PDF)</a>' +
-      (wk ? '<a class="btn btn-accent" href="' + hb + '2week">Download 2-Week Handbook (PDF)</a>' : '') +
+      (dp ? '' : '<a class="btn btn-accent" href="' + hb + '2day">Download 2-Day Handbook (PDF)</a>') +
+      ((wk || dp) ? '<a class="btn btn-accent" href="' + hb + '2week">Download 2-Week Handbook (PDF)</a>' : '') +
       '<a class="btn btn-ghost" href="' + WA_GROUP + '" target="_blank" rel="noopener">Join the Summit WhatsApp group</a></div>' +
-      (wk ? '' : '<p class="note">Want the 2-Week Handbook and the six extra days? <a href="register.html?pkg=2weeks">Upgrade and pay only the difference.</a></p>') + '</div>' +
+      (wk ? '' : dp ? '<p class="note">Want more days? <a href="register.html?pkg=days">Add days</a> (you pay only for the new ones), or <a href="register.html?pkg=2weeks">upgrade to the 2-Week Package</a> and pay only the difference.</p>' : '<p class="note">Want the 2-Week Handbook and the six extra days? <a href="register.html?pkg=2weeks">Upgrade and pay only the difference.</a></p>') + '</div>' +
 
       '<div class="panel"><h2>Receipt</h2><p><span class="state ok">Payment confirmed</span></p><div class="actions"><button class="btn btn-ghost" id="rcptBtn" type="button">Download my receipt (PDF)</button></div><div id="rcpts"></div></div>' +
 
@@ -330,7 +331,7 @@ footer a{color:#fff}
     T('DESCRIPTION', 19, y + 6.6, 9, 'bold', [255, 255, 255]);
     T('AMOUNT', 191, y + 6.6, 9, 'bold', [255, 255, 255], { align: 'right' });
     y += 10;
-    var when = r.package === '2weeks' ? 'Monday 14th to Thursday 24th December, 2026, 10am to 12pm daily' : 'Monday 14th and Tuesday 15th December, 2026, 10am to 12pm';
+    var when = r.package === '2weeks' ? 'Monday 14th to Thursday 24th December, 2026, 10am to 12pm daily' : r.package === 'days' ? 'The days listed above, December 2026, 10am to 12pm on each day' : 'Monday 14th and Tuesday 15th December, 2026, 10am to 12pm';
     T('Tech Summit 1.0 registration', 19, y + 9, 11.5, 'bold', INK);
     T(String(r.packageLabel || ''), 19, y + 15.5, 10, 'bold', VIO);
     var wl = SP(when, 125, 9.5); T(wl, 19, y + 21, 9.5, 'normal', MUTE);
