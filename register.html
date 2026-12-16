@@ -99,7 +99,7 @@ footer a{color:#fff}
   </div>
   <div class="daypick" id="dayPick" aria-live="polite">
     <h3>Which days will you attend?</h3>
-    <p class="hint">Sessions run 10am to 12pm. A day can be booked until 10am on that day. You receive the 2-Week Handbook.</p>
+    <p class="hint">Sessions run 10am to 12pm. A day can be booked until 12pm (noon) on that day. You receive the 2-Week Handbook.</p>
     <div id="dayList"></div>
     <div class="daytotal" id="dayTotal"></div>
   </div>
@@ -109,7 +109,7 @@ footer a{color:#fff}
   <input class="t" id="rEmail" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="your@email.com" required>
   <label class="f" for="rPhone">Phone number (WhatsApp is best)</label>
   <input class="t" id="rPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 08012345678" required>
-  <label class="f" for="rCode">Code (for VBC members ONLY)</label>
+  <label class="f" for="rCode">Code (for VBC members ONLY: 25% off for 2 or more days)</label>
   <input class="t" id="rCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" style="text-transform:uppercase">
   <div id="codeMsg" class="secure" role="status"></div>
   <p class="secure">Use an email you can open. You will sign in with this email and your phone number. Sharing an email with family or friends is fine, as long as each person uses their own name and phone number.</p>
@@ -146,30 +146,31 @@ footer a{color:#fff}
   }
   /* ---------- pick-your-days ---------- */
   var DAYS = [
-    { id: 3, date: 'Wed 16 Dec', topic: 'Faceless YouTube: the money map', opens: '2026-12-16T10:00:00+01:00' },
-    { id: 4, date: 'Thu 17 Dec', topic: 'Niche, policy mistakes and channel setup', opens: '2026-12-17T10:00:00+01:00' },
-    { id: 5, date: 'Mon 21 Dec', topic: 'Ideas, hooks and scripts', opens: '2026-12-21T10:00:00+01:00' },
-    { id: 6, date: 'Tue 22 Dec', topic: 'Free AI video tools and Claude animations', opens: '2026-12-22T10:00:00+01:00' },
-    { id: 7, date: 'Wed 23 Dec', topic: 'Publish, grow and platforms', opens: '2026-12-23T10:00:00+01:00' },
-    { id: 8, date: 'Thu 24 Dec', topic: 'AI Automation and your launch plan', opens: '2026-12-24T10:00:00+01:00' }
+    { id: 3, date: 'Wed 16 Dec', topic: 'Faceless YouTube: the money map', closes: '2026-12-16T12:00:00+01:00' },
+    { id: 4, date: 'Thu 17 Dec', topic: 'Niche, policy mistakes and channel setup', closes: '2026-12-17T12:00:00+01:00' },
+    { id: 5, date: 'Mon 21 Dec', topic: 'Ideas, hooks and scripts', closes: '2026-12-21T12:00:00+01:00' },
+    { id: 6, date: 'Tue 22 Dec', topic: 'Free AI video tools and Claude animations', closes: '2026-12-22T12:00:00+01:00' },
+    { id: 7, date: 'Wed 23 Dec', topic: 'Publish, grow and platforms', closes: '2026-12-23T12:00:00+01:00' },
+    { id: 8, date: 'Thu 24 Dec', topic: 'AI Automation and your launch plan', closes: '2026-12-24T12:00:00+01:00' }
   ];
   var picked = {};
   function renderDays() {
     var box = $('dayList'), html = '';
     DAYS.forEach(function (d) {
-      var closed = d.open === false || (d.open === undefined && Date.now() >= Date.parse(d.opens));
+      var closed = d.open === false || (d.open === undefined && Date.now() >= Date.parse(d.closes));
       d.closed = closed;
-      html += '<label class="dayrow' + (closed ? ' off' : '') + '"><input type="checkbox" name="day" value="' + d.id + '"' + (closed ? ' disabled' : (picked[d.id] ? ' checked' : '')) + '><span><b>Day ' + d.id + ' &middot; ' + esc(d.date) + (closed ? ' (already started)' : '') + '</b><small>' + esc(d.topic) + '</small></span></label>';
+      html += '<label class="dayrow' + (closed ? ' off' : '') + '"><input type="checkbox" name="day" value="' + d.id + '"' + (closed ? ' disabled' : (picked[d.id] ? ' checked' : '')) + '><span><b>Day ' + d.id + ' &middot; ' + esc(d.date) + (closed ? ' (registration closed)' : '') + '</b><small>' + esc(d.topic) + '</small></span></label>';
     });
     box.innerHTML = html;
-    Array.prototype.forEach.call(box.querySelectorAll('input[name=day]'), function (cb) { cb.addEventListener('change', function () { picked[cb.value] = cb.checked; updateTotal(); }); });
+    Array.prototype.forEach.call(box.querySelectorAll('input[name=day]'), function (cb) { cb.addEventListener('change', function () { picked[cb.value] = cb.checked; applied = null; updateTotal(); if ($('rCode').value.trim()) { clearTimeout(codeTimer); codeTimer = setTimeout(checkCode, 400); } }); });
     updateTotal();
   }
   function chosenDays() { return DAYS.filter(function (d) { return picked[d.id] && !d.closed; }).map(function (d) { return d.id; }); }
   function updateTotal() {
     var n = chosenDays().length, t = $('dayTotal');
-    t.textContent = n ? (n + (n === 1 ? ' day' : ' days') + ' x ' + naira(base.days) + ' = ' + naira(n * base.days)) : 'Tick the days you want.';
-    var b = $('regBtn'); if (currentPkg() === 'days' && n) b.textContent = 'Pay ' + naira(n * base.days) + ' securely'; else b.textContent = 'Continue to secure payment';
+    var tot = n * base.days, disc = (applied && applied.pkg === 'days' && applied.original === tot) ? applied.amount : null;
+    t.innerHTML = n ? (n + (n === 1 ? ' day' : ' days') + ' x ' + naira(base.days) + ' = ' + (disc !== null ? '<s style="color:#8A94B3;font-weight:600">' + naira(tot) + '</s> ' + naira(disc) : naira(tot))) : 'Tick the days you want.';
+    var b = $('regBtn'); if (currentPkg() === 'days' && n) b.textContent = 'Pay ' + naira(disc !== null ? disc : tot) + ' securely'; else b.textContent = 'Continue to secure payment';
   }
   function syncPkg() {
     $('dayPick').classList.toggle('on', currentPkg() === 'days');
@@ -186,16 +187,16 @@ footer a{color:#fff}
   renderDays(); syncPkg();
   function checkCode(silent) {
     var code = $('rCode').value.trim(), box = $('codeMsg');
-    applied = null; showPrices();
+    applied = null; showPrices(); updateTotal();
     if (!code) { box.textContent = ''; return Promise.resolve(); }
     box.style.color = ''; box.textContent = 'Checking code...';
-    return fetch(API + '/api/summit/discount', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, package: currentPkg(), email: $('rEmail').value.trim().toLowerCase() }) })
+    return fetch(API + '/api/summit/discount', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, package: currentPkg(), days: chosenDays(), email: $('rEmail').value.trim().toLowerCase() }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) { box.style.color = '#D64545'; box.textContent = res.d.error || 'That code is not valid.'; return; }
         applied = { pkg: currentPkg(), original: res.d.original, amount: res.d.amount };
         box.style.color = '#13935F'; box.textContent = 'Discount applied: you pay ' + naira(res.d.amount) + ' instead of ' + naira(res.d.original) + '.';
-        showPrices();
+        showPrices(); updateTotal();
       })
       .catch(function () { box.style.color = '#D64545'; box.textContent = 'Could not check the code. Please try again.'; });
   }
