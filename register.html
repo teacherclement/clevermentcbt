@@ -134,6 +134,11 @@ footer a{color:#fff}
   var q = new URLSearchParams(location.search), want = q.get('pkg');
   if (want === '2days' || want === '2weeks' || want === 'days') { var r = document.querySelector('input[name=pkg][value="' + want + '"]'); if (r) r.checked = true; }
   try { var se = localStorage.getItem('cm_summit_email'); if (se) $('rEmail').value = se; } catch (x) {}
+  /* someone signed in and tapped Upgrade/Add days: fill their details exactly as registered, so the code and the credit match */
+  try {
+    var ss = JSON.parse(sessionStorage.getItem('cm_summit_session') || 'null');
+    if (ss && !ss.admin && ss.name && ss.email) { $('rName').value = ss.name; $('rEmail').value = ss.email; if (ss.phone) $('rPhone').value = ss.phone; }
+  } catch (x) {}
 
   /* ---------- discount code ---------- */
   var base = { '2days': 1000, '2weeks': 10000, 'days': 1500 }, applied = null;
@@ -170,7 +175,7 @@ footer a{color:#fff}
     var n = chosenDays().length, t = $('dayTotal');
     var tot = n * base.days, disc = (applied && applied.pkg === 'days' && applied.original === tot) ? applied.amount : null;
     t.innerHTML = n ? (n + (n === 1 ? ' day' : ' days') + ' x ' + naira(base.days) + ' = ' + (disc !== null ? '<s style="color:#8A94B3;font-weight:600">' + naira(tot) + '</s> ' + naira(disc) : naira(tot))) : 'Tick the days you want.';
-    var b = $('regBtn'); if (currentPkg() === 'days' && n) b.textContent = 'Pay ' + naira(disc !== null ? disc : tot) + ' securely'; else b.textContent = 'Continue to secure payment';
+    var b = $('regBtn'); if (currentPkg() === '2weeks' && applied && applied.pkg === '2weeks' && applied.payable) b.textContent = 'Pay ' + naira(applied.payable) + ' securely'; else if (currentPkg() === 'days' && n) b.textContent = 'Pay ' + naira(disc !== null ? disc : tot) + ' securely'; else b.textContent = 'Continue to secure payment';
   }
   function syncPkg() {
     $('dayPick').classList.toggle('on', currentPkg() === 'days');
@@ -190,12 +195,12 @@ footer a{color:#fff}
     applied = null; showPrices(); updateTotal();
     if (!code) { box.textContent = ''; return Promise.resolve(); }
     box.style.color = ''; box.textContent = 'Checking code...';
-    return fetch(API + '/api/summit/discount', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, package: currentPkg(), days: chosenDays(), email: $('rEmail').value.trim().toLowerCase() }) })
+    return fetch(API + '/api/summit/discount', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, package: currentPkg(), days: chosenDays(), name: $('rName').value.trim(), phone: $('rPhone').value.trim(), email: $('rEmail').value.trim().toLowerCase() }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) { box.style.color = '#D64545'; box.textContent = res.d.error || 'That code is not valid.'; return; }
-        applied = { pkg: currentPkg(), original: res.d.original, amount: res.d.amount };
-        box.style.color = '#13935F'; box.textContent = 'Discount applied: you pay ' + naira(res.d.amount) + ' instead of ' + naira(res.d.original) + '.';
+        applied = { pkg: currentPkg(), original: res.d.original, amount: res.d.amount, payable: res.d.payable, credit: res.d.credit };
+        box.style.color = '#13935F'; box.textContent = res.d.credit ? ('Discount applied: ' + naira(res.d.amount) + ' (' + res.d.percent + '% off), less your ' + naira(res.d.credit) + ' already paid. You pay ' + naira(res.d.payable) + '.') : ('Discount applied: you pay ' + naira(res.d.amount) + ' instead of ' + naira(res.d.original) + '.');
         showPrices(); updateTotal();
       })
       .catch(function () { box.style.color = '#D64545'; box.textContent = 'Could not check the code. Please try again.'; });
@@ -205,6 +210,8 @@ footer a{color:#fff}
   $('rCode').addEventListener('input', function () { clearTimeout(codeTimer); applied = null; showPrices(); updateTotal(); if (!this.value.trim()) { $('codeMsg').textContent = ''; return; } codeTimer = setTimeout(checkCode, 700); });
   $('rCode').addEventListener('blur', function () { if (this.value.trim()) { clearTimeout(codeTimer); checkCode(); } });
   $('rEmail').addEventListener('blur', function () { if ($('rCode').value.trim()) checkCode(); });
+  $('rName').addEventListener('blur', function () { if ($('rCode').value.trim()) checkCode(); });
+  $('rPhone').addEventListener('blur', function () { if ($('rCode').value.trim()) checkCode(); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name=pkg]'), function (rb) { rb.addEventListener('change', function () { syncPkg(); if ($('rCode').value.trim()) checkCode(); }); });
 
   $('regForm').addEventListener('submit', function (e) {
